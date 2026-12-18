@@ -42,10 +42,8 @@
       }
       if (chap.textContent !== a.name) chap.textContent = a.name
       window.__min = min
-      if (window.__snd && min !== was) {
-        if (was && was < 540 && min >= 540) window.__snd('doors')
-        if (was >= 540 && min < 540) window.__snd('night')
-        window.__snd('day', clamp((min - 358) / 182))
+      if (min !== was) {
+        if (window.__snd && was && was < 540 && min >= 540) window.__snd('bell')
         was = min
       }
       let c = 0
@@ -208,7 +206,7 @@
     const chips = $$('.n-sent span'), hint = $('#n-hint')
     const items = $$('[data-approve]').map((el, i) => ({ el, i, v: 0, down: false, ok: false, touch: false }))
     if (!items.length) return () => {}
-    let done = 0, last = performance.now(), held = false
+    let done = 0, last = performance.now()
     const finish = s => {
       if (s.ok) return
       s.ok = true
@@ -243,17 +241,13 @@
     return () => {
       const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000)
       last = now
-      let top = 0
       items.forEach(s => {
         if (s.ok) return
         s.v = clamp(s.v + (s.down ? dt / 0.62 : -dt / 0.28))
         const o = s.el.__slot
         if (o) o.hold = s.v
-        if (s.v >= 1) return finish(s)
-        top = Math.max(top, s.v)
+        if (s.v >= 1) finish(s)
       })
-      if (window.__snd && (top > 0 || held)) window.__snd('hold', top)
-      held = top > 0
     }
   }
 
@@ -262,7 +256,7 @@
     btns.forEach((b, n) => b.addEventListener('click', () => {
       if (b.classList.contains('is-on')) return
       btns.forEach(x => x.classList.toggle('is-on', x === b))
-      if (window.__snd) window.__snd('click')
+      if (window.__snd) window.__snd('tap')
       const on = b.dataset.desk.split(',').map(Number)
       slots.forEach((el, i) => {
         const yes = on.includes(i)
@@ -432,13 +426,20 @@
     const box = $('#n-dr'), root = document.documentElement
     if (!box) return
     const jobs = JSON.parse($('#n-jobs').textContent), x = $('.n-dr__x', box)
-    let from = null
+    let from = null, drawn = -1
+    const warm = () => {
+      if (window.zoeReceipt && drawn < 0) window.zoeReceipt($('.n-rec__c', box), jobs[0], 0)
+      drawn = Math.max(drawn, 0)
+    }
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 6000 })
+    else setTimeout(warm, 3500)
     const close = () => {
       if (!box.classList.contains('is-on')) return
       box.classList.remove('is-on')
       box.setAttribute('aria-hidden', 'true')
       root.classList.remove('zv-lock')
       if (from) from.focus({ preventScroll: true })
+      if (window.__snd) window.__snd('down')
     }
     const open = (i, el) => {
       const j = jobs[i]
@@ -453,19 +454,16 @@
       $('#n-dr-act').textContent = j.act
       $('#n-dr-b').innerHTML = j.b.map(b => `<li><b>${b[0]}</b><span>${b[1]}</span></li>`).join('')
       $('#n-dr-more').href = j.url
-      const lines = window.zoeReceipt ? window.zoeReceipt($('.n-rec__c', box), j, i) : 0
-      $('.n-rec__c', box).style.setProperty('--n', Math.max(8, lines))
       $('.n-dr__box', box).scrollTop = 0
       box.classList.add('is-on')
       box.setAttribute('aria-hidden', 'false')
       root.classList.add('zv-lock')
       x.focus({ preventScroll: true })
-      if (window.__snd) window.__snd('slide')
-      let n = 0
-      const id = setInterval(() => {
-        if (++n > 9 || !box.classList.contains('is-on')) return clearInterval(id)
-        if (window.__snd) window.__snd('tick')
-      }, 110)
+      if (window.zoeReceipt && drawn !== i) {
+        drawn = i
+        requestAnimationFrame(() => requestAnimationFrame(() => window.zoeReceipt($('.n-rec__c', box), j, i)))
+      }
+      if (window.__snd) window.__snd('sheet')
     }
     window.addEventListener('click', e => {
       const c = e.target.closest('[data-m], [data-zv-m]')
@@ -490,7 +488,7 @@
       root.classList.toggle('zv-lock', on)
       btn.setAttribute('aria-expanded', on)
       box.setAttribute('aria-hidden', !on)
-      if (window.__snd) window.__snd(on ? 'slide' : 'click')
+      if (window.__snd) window.__snd(on ? 'sheet' : 'down')
     }
     btn.addEventListener('click', () => set(!root.classList.contains('n-menu')))
     window.addEventListener('click', e => {
@@ -505,7 +503,7 @@
     const qs = $$('.n-q')
     qs.forEach(q => $('button', q).addEventListener('click', () => {
       const open = !q.classList.contains('is-open')
-      if (window.__snd) window.__snd('click')
+      if (window.__snd) window.__snd('page')
       qs.forEach(x => {
         const yes = x === q && open
         x.classList.toggle('is-open', yes)
@@ -601,154 +599,58 @@
 
   function sound() {
     const btn = $('#n-snd'), label = $('span', btn)
-    const D = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25, 739.99, 880]
-    let ctx = null, out = null, wet = null, tone = null, bright = null, major = null, hold = null, on = false, landed = 0
-    const build = () => {
-      ctx = new (window.AudioContext || window.webkitAudioContext)()
-      const comp = ctx.createDynamicsCompressor()
-      comp.threshold.value = -16
-      comp.ratio.value = 3
-      out = ctx.createGain()
-      out.gain.value = 0
-      out.connect(comp).connect(ctx.destination)
-      const n = Math.floor(ctx.sampleRate * 2.8), ir = ctx.createBuffer(2, n, ctx.sampleRate)
-      for (let c = 0; c < 2; c++) {
-        const d = ir.getChannelData(c)
-        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3)
+    const SET = { tap: 0.5, tick: 0.28, knock: 0.4, sheet: 0.5, page: 0.42, down: 0.6, stamp: 0.9, bell: 0.45 }
+    const bufs = {}, skip = {}
+    let ctx = null, out = null, on = false, small = 0, played = 0
+    const load = n => fetch(`/next/s/${n}.mp3`)
+      .then(r => r.arrayBuffer())
+      .then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
+      .then(b => {
+        const d = b.getChannelData(0)
+        let i = 0
+        while (i < d.length && Math.abs(d[i]) < 0.004) i++
+        bufs[n] = b
+        skip[n] = Math.max(0, i / b.sampleRate - 0.002)
+      })
+      .catch(() => {})
+    const play = (n, k = 1) => {
+      const b = bufs[n]
+      if (!b) return
+      const t = ctx.currentTime
+      if (n === 'tick' || n === 'knock') {
+        if (t - small < 0.06) return
+        small = t
       }
-      const room = ctx.createConvolver(), soft = ctx.createBiquadFilter()
-      room.buffer = ir
-      soft.type = 'lowpass'
-      soft.frequency.value = 3400
-      wet = ctx.createGain()
-      wet.gain.value = 0.55
-      wet.connect(room).connect(soft).connect(out)
-      bright = ctx.createBiquadFilter()
-      bright.type = 'lowpass'
-      bright.frequency.value = 380
-      bright.Q.value = 0.4
-      const bed = ctx.createGain()
-      bed.gain.value = 0.42
-      bright.connect(bed).connect(out)
-      major = ctx.createGain()
-      major.gain.value = 0
-      major.connect(bright)
-      const voice = (f, g, rate, to) => {
-        const o = ctx.createOscillator(), a = ctx.createGain(), l = ctx.createOscillator(), d = ctx.createGain()
-        o.frequency.value = f
-        a.gain.value = g
-        l.frequency.value = rate
-        d.gain.value = g * 0.7
-        l.connect(d).connect(a.gain)
-        o.connect(a).connect(to)
-        o.start()
-        l.start()
-      }
-      voice(73.42, 0.05, 0.043, bright)
-      voice(110.2, 0.034, 0.061, bright)
-      voice(146.6, 0.024, 0.037, bright)
-      voice(220.3, 0.014, 0.052, bright)
-      voice(329.4, 0.008, 0.071, bright)
-      voice(369.99, 0.009, 0.047, major)
-      voice(554.37, 0.004, 0.066, major)
+      played = performance.now()
+      const src = ctx.createBufferSource(), g = ctx.createGain()
+      src.buffer = b
+      src.playbackRate.value = 0.96 + Math.random() * 0.08
+      g.gain.value = SET[n] * k * (0.85 + Math.random() * 0.15)
+      src.connect(g).connect(out)
+      src.start(0, skip[n])
     }
-    tone = (f, o = {}) => {
-      const t = ctx.currentTime + (o.at || 0), dur = o.dur || 0.5, osc = ctx.createOscillator(), g = ctx.createGain()
-      osc.type = o.type || 'sine'
-      osc.frequency.setValueAtTime(f, t)
-      if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + dur)
-      g.gain.setValueAtTime(0.0001, t)
-      g.gain.exponentialRampToValueAtTime(o.gain || 0.1, t + (o.attack || 0.006))
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
-      osc.connect(g)
-      g.connect(out)
-      if (o.wet) {
-        const w = ctx.createGain()
-        w.gain.value = o.wet
-        g.connect(w).connect(wet)
-      }
-      osc.start(t)
-      osc.stop(t + dur + 0.05)
-    }
-    const burst = (dur, type, f0, f1, gain, q, send) => {
-      const n = Math.ceil(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0)
-      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2)
-      const src = ctx.createBufferSource(), flt = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime
-      src.buffer = buf
-      flt.type = type
-      flt.Q.value = q || 1
-      flt.frequency.setValueAtTime(f0, t)
-      flt.frequency.exponentialRampToValueAtTime(f1, t + dur)
-      g.gain.value = gain
-      src.connect(flt).connect(g).connect(out)
-      if (send) g.connect(wet)
-      src.start()
-    }
-    const play = {
-      tick: () => {
-        const f = 2400 + Math.random() * 900
-        burst(0.016, 'bandpass', f, f, 0.05, 3)
-        tone(430 + Math.random() * 60, { dur: 0.03, gain: 0.02 })
-      },
-      land: () => {
-        const t = ctx.currentTime
-        if (t - landed < 0.07) return
-        landed = t
-        const f = D[3 + Math.floor(Math.random() * 6)]
-        tone(f, { dur: 0.7, gain: 0.03, wet: 0.9 })
-        tone(f * 2, { dur: 0.18, gain: 0.008 })
-      },
-      hold: v => {
-        if (v > 0 && !hold) {
-          const o = ctx.createOscillator(), g = ctx.createGain()
-          g.gain.value = 0
-          o.connect(g).connect(out)
-          g.connect(wet)
-          o.start()
-          hold = { o, g }
-        }
-        if (!hold) return
-        const t = ctx.currentTime
-        hold.o.frequency.setTargetAtTime(146.83 * Math.pow(2, v * 7 / 12), t, 0.03)
-        hold.g.gain.setTargetAtTime(v * 0.07, t, 0.04)
-        if (v <= 0.001) {
-          hold.o.stop(t + 0.3)
-          hold = null
-        }
-      },
-      stamp: () => {
-        play.hold(0)
-        tone(118, { to: 40, dur: 0.24, gain: 0.42 })
-        burst(0.07, 'lowpass', 1700, 280, 0.2, 1, true)
-        tone(D[5], { at: 0.1, dur: 1.6, gain: 0.05, wet: 1 })
-        tone(D[8], { at: 0.18, dur: 1.8, gain: 0.03, wet: 1 })
-      },
-      click: () => tone(620, { to: 410, dur: 0.05, gain: 0.05 }),
-      slide: () => burst(0.28, 'bandpass', 420, 1700, 0.03, 0.7, true),
-      doors: () => {
-        ;[0, 2, 3, 5, 7].forEach((n, i) => tone(D[n], { at: i * 0.1, dur: 2.6, gain: 0.045, attack: 0.02, wet: 1 }))
-        major.gain.setTargetAtTime(1, ctx.currentTime, 1.2)
-      },
-      night: () => major.gain.setTargetAtTime(0, ctx.currentTime, 0.8),
-      day: k => bright.frequency.setTargetAtTime(360 + k * 760, ctx.currentTime, 0.6)
-    }
-    window.__snd = (n, v) => {
-      if (on && ctx && play[n]) play[n](v)
+    window.__snd = (n, k) => {
+      if (on && ctx && SET[n]) play(n, k)
     }
     btn.addEventListener('click', () => {
       on = !on
-      if (on && !ctx) build()
-      if (ctx) {
-        ctx.resume()
-        out.gain.setTargetAtTime(on ? 0.9 : 0, ctx.currentTime, on ? 0.5 : 0.15)
-        if (!on && hold) play.hold(0)
-      }
       btn.setAttribute('aria-pressed', on)
       label.textContent = on ? 'Sound on' : 'Sound off'
-      if (on) {
-        tone(D[3], { dur: 1.2, gain: 0.05, wet: 1 })
-        tone(D[5], { at: 0.12, dur: 1.4, gain: 0.04, wet: 1 })
+      if (!on) return out.gain.setTargetAtTime(0, ctx.currentTime, 0.05)
+      played = performance.now()
+      if (ctx) {
+        ctx.resume()
+        out.gain.setTargetAtTime(0.8, ctx.currentTime, 0.05)
+        return play('bell', 0.7)
       }
+      ctx = new (window.AudioContext || window.webkitAudioContext)()
+      out = ctx.createGain()
+      out.gain.value = 0.8
+      out.connect(ctx.destination)
+      Promise.all(Object.keys(SET).map(load)).then(() => on && play('bell', 0.7))
+    })
+    addEventListener('click', e => {
+      if (on && ctx && performance.now() - played > 90 && e.target.closest('a, button')) play('tap')
     })
     document.addEventListener('visibilitychange', () => {
       if (!ctx) return

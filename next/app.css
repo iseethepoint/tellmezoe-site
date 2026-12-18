@@ -2079,7 +2079,7 @@ main .n-light em,
   inset: 0;
   z-index: 850;
   visibility: hidden;
-  transition: visibility 0s 0.9s;
+  transition: visibility 0s 0.55s;
 }
 #n-dr.is-on {
   visibility: visible;
@@ -2088,11 +2088,9 @@ main .n-light em,
 .n-dr__shade {
   position: absolute;
   inset: 0;
-  background: rgba(17, 18, 13, 0.66);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(17, 18, 13, 0.8);
   opacity: 0;
-  transition: opacity 0.6s;
+  transition: opacity 0.35s;
 }
 #n-dr.is-on .n-dr__shade {
   opacity: 1;
@@ -2109,7 +2107,8 @@ main .n-light em,
   overflow-y: auto;
   overscroll-behavior: contain;
   transform: translateX(103%);
-  transition: transform 0.9s var(--ease);
+  transition: transform 0.55s var(--ease);
+  will-change: transform;
 }
 #n-dr.is-on .n-dr__box {
   transform: none;
@@ -2122,7 +2121,7 @@ main .n-light em,
 #n-dr.is-on .n-dr__box > * {
   opacity: 1;
   transform: none;
-  transition: opacity 0.7s calc(0.28s + var(--n, 0) * 0.07s), transform 1s var(--ease) calc(0.28s + var(--n, 0) * 0.07s);
+  transition: opacity 0.45s calc(0.08s + var(--n, 0) * 0.04s), transform 0.7s var(--ease) calc(0.08s + var(--n, 0) * 0.04s);
 }
 .n-dr__box > :nth-child(2) { --n: 1; }
 .n-dr__box > :nth-child(3) { --n: 2; }
@@ -2201,7 +2200,7 @@ main .n-light em,
 }
 #n-dr.is-on .n-rec__c {
   clip-path: inset(0);
-  transition: clip-path 1.3s steps(22) 0.55s;
+  transition: clip-path 0.9s steps(22) 0.3s;
 }
 .n-rec__in {
   position: absolute;

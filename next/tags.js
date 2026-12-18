@@ -15,6 +15,7 @@ const mono = (px, w = 500) => `${w} ${px}px ${MONO}`
 const sans = px => `500 ${px}px ${SANS}`
 const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647
 const snd = n => window.__snd && window.__snd(n)
+const drawer = document.getElementById('n-dr')
 
 function outline(x) {
   const c = W * CUT, r = 20
@@ -887,6 +888,7 @@ async function start() {
 
   const frame = now => {
     requestAnimationFrame(frame)
+    if (drawer && drawer.classList.contains('is-on')) return
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
     const dy = scrollY - ly
@@ -916,7 +918,7 @@ async function start() {
         const off = 0
         const zoom = Math.exp(Math.log(wall.zEnd) * smooth(zp)), shown = zoom > 0.1
         wall.update(zp, p, now, off, shown, env.scroll)
-        if (wall.fixed > fixed) snd('land')
+        if (wall.fixed > fixed) snd('knock')
         fixed = wall.fixed
         readEl.style.setProperty('--t', (ramp(p, 0.25, 0.32) * (1 - ramp(p, 0.9, 0.96))).toFixed(3))
         readEl.classList.toggle('is-b', wall.fixed > 0)
