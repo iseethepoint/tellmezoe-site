@@ -1,0 +1,19 @@
+# Zoe
+
+> Zoe is an AI employee for retail chains. It reads sales, stock and prices in every store, finds where money is lost and prepares the decision: transfer files, findings and reports. Your team approves every decision. Zoe connects to the accounting, ERP or CRM system a retailer already runs and only reads from it.
+
+Zoe works for retail chains of any kind: clothing and footwear, accessories, cosmetics, homeware, sports. It runs in 97 stores in three countries. At one retailer, weekly transfer planning went from two full days to under two hours.
+
+## What Zoe does
+
+- [Transfers](https://tellmezoe.com/product/stock-transfers/): Stock moves to the store that will sell it.
+- [Daily findings](https://tellmezoe.com/product/retail-analytics/): What is off this morning, and what to do about it.
+- [Price and promo](https://tellmezoe.com/product/promotion-analysis/): Which discounts pay, and which only give margin away.
+- [Ask Zoe](https://tellmezoe.com/product/ask-zoe/): Any question about the business, answered with the numbers.
+- [Files and reports](https://tellmezoe.com/product/retail-reports/): Any spreadsheet or report, on request or on schedule.
+- [Watch a metric](https://tellmezoe.com/product/metric-alerts/): Name a number. Zoe writes when it moves.
+
+## More
+
+- [Home](https://tellmezoe.com/): how a morning with Zoe looks, results and questions
+- [Privacy policy](https://tellmezoe.com/privacy-policy/)
