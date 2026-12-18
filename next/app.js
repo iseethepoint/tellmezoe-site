@@ -453,6 +453,8 @@
       $('#n-dr-act').textContent = j.act
       $('#n-dr-b').innerHTML = j.b.map(b => `<li><b>${b[0]}</b><span>${b[1]}</span></li>`).join('')
       $('#n-dr-more').href = j.url
+      const lines = window.zoeReceipt ? window.zoeReceipt($('.n-rec__c', box), j, i) : 0
+      $('.n-rec__c', box).style.setProperty('--n', Math.max(8, lines))
       $('.n-dr__box', box).scrollTop = 0
       box.classList.add('is-on')
       box.setAttribute('aria-hidden', 'false')
