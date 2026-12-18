@@ -258,45 +258,6 @@ video {
   }
 }
 
-#n-snd {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(3 * var(--u));
-  padding: calc(8 * var(--u)) 0;
-  border: 0;
-  background: none;
-  font-family: var(--mono);
-  font-size: calc(11 * var(--u));
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-#n-snd i {
-  width: calc(2 * var(--u));
-  height: calc(12 * var(--u));
-  background: currentColor;
-  transform: scaleY(0.2);
-  transform-origin: 50% 100%;
-}
-#n-snd span {
-  margin-left: calc(8 * var(--u));
-  opacity: 0.66;
-}
-#n-snd[aria-pressed='true'] i {
-  animation: n-eq 0.9s ease-in-out infinite alternate;
-}
-#n-snd[aria-pressed='true'] i:nth-child(2) {
-  animation-delay: -0.3s;
-}
-#n-snd[aria-pressed='true'] i:nth-child(3) {
-  animation-delay: -0.55s;
-}
-#n-snd[aria-pressed='true'] i:nth-child(4) {
-  animation-delay: -0.15s;
-}
-@keyframes n-eq {
-  to { transform: scaleY(1); }
-}
 .n-roll {
   position: relative;
   z-index: 1;
@@ -1553,7 +1514,6 @@ main .n-light em,
     height: calc(60 * var(--u));
   }
   #n-top nav,
-  #n-snd span,
   #n-line a span,
   .n-clock span,
   #n-cur {
@@ -1562,7 +1522,7 @@ main .n-light em,
   #n-line {
     top: calc(60 * var(--u));
   }
-  #n-snd {
+  #n-top .n-cta {
     margin-left: auto;
   }
   .n-clock {
@@ -1753,9 +1713,6 @@ main .n-light em,
   }
   #n-load {
     font-size: calc(92 * var(--u));
-  }
-  #n-snd {
-    display: none;
   }
   .n-clock {
     margin-right: auto;

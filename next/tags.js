@@ -14,7 +14,6 @@ const SANS = 'Suisse, "Helvetica Neue", Arial, sans-serif'
 const mono = (px, w = 500) => `${w} ${px}px ${MONO}`
 const sans = px => `500 ${px}px ${SANS}`
 const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647
-const snd = n => window.__snd && window.__snd(n)
 const drawer = document.getElementById('n-dr')
 
 function outline(x) {
@@ -877,7 +876,7 @@ async function start() {
     return o
   })
 
-  let mx = -9999, my = -9999, lmx = null, wind = 0, ly = scrollY, last = performance.now(), step = -1, shade = 0, fixed = 0
+  let mx = -9999, my = -9999, lmx = null, wind = 0, ly = scrollY, last = performance.now(), shade = 0
   addEventListener('mousemove', e => {
     mx = e.clientX
     my = e.clientY
@@ -918,8 +917,6 @@ async function start() {
         const off = 0
         const zoom = Math.exp(Math.log(wall.zEnd) * smooth(zp)), shown = zoom > 0.1
         wall.update(zp, p, now, off, shown, env.scroll)
-        if (wall.fixed > fixed) snd('knock')
-        fixed = wall.fixed
         readEl.style.setProperty('--t', (ramp(p, 0.25, 0.32) * (1 - ramp(p, 0.9, 0.96))).toFixed(3))
         readEl.classList.toggle('is-b', wall.fixed > 0)
         pinned = true
@@ -947,11 +944,6 @@ async function start() {
       const p = ramp(t, 0.3, 0.62)
       if (p <= 0) hero.print(blank, 1)
       else hero.print(move, p)
-      const st = Math.floor(p * 26)
-      if (st !== step) {
-        if (step >= 0 && p > 0 && p < 1) snd('tick')
-        step = st
-      }
       hero.root.visible = true
       pinned = true
     } else if (!walled && openEl && soldEl) {

@@ -26,7 +26,7 @@
     const links = $$('a', line).map(el => ({ el, min: mins(el.dataset.at) }))
     const last = links.length - 1
     const lights = $$('.n-light')
-    let shown = '', on = null, was = 0
+    let shown = '', on = null
     return () => {
       const vh = innerHeight, y = scrollY + vh * 0.4
       const tops = marks.map(m => m.el.getBoundingClientRect().top + scrollY)
@@ -42,10 +42,6 @@
       }
       if (chap.textContent !== a.name) chap.textContent = a.name
       window.__min = min
-      if (min !== was) {
-        if (window.__snd && was && was < 540 && min >= 540) window.__snd('bell')
-        was = min
-      }
       let c = 0
       links.forEach((l, n) => {
         if (l.min <= min) c = n
@@ -218,7 +214,6 @@
         o.done = performance.now()
         setTimeout(() => o.t.kick(-0.2, 0.55), 140)
       }
-      setTimeout(() => window.__snd && window.__snd('stamp'), 120)
       s.el.classList.add('is-done')
       s.el.dataset.cur = 'Approved'
       s.el.setAttribute('aria-pressed', 'true')
@@ -256,7 +251,6 @@
     btns.forEach((b, n) => b.addEventListener('click', () => {
       if (b.classList.contains('is-on')) return
       btns.forEach(x => x.classList.toggle('is-on', x === b))
-      if (window.__snd) window.__snd('tap')
       const on = b.dataset.desk.split(',').map(Number)
       slots.forEach((el, i) => {
         const yes = on.includes(i)
@@ -374,7 +368,6 @@
       let i = near(x + v * 180)
       if (i === idx && Math.abs(v) > 0.3) i = idx + (v < 0 ? 1 : -1)
       go(i)
-      if (window.__snd) window.__snd('tick')
     }
     box.addEventListener('pointerup', end)
     box.addEventListener('pointercancel', end)
@@ -439,7 +432,6 @@
       box.setAttribute('aria-hidden', 'true')
       root.classList.remove('zv-lock')
       if (from) from.focus({ preventScroll: true })
-      if (window.__snd) window.__snd('down')
     }
     const open = (i, el) => {
       const j = jobs[i]
@@ -463,7 +455,6 @@
         drawn = i
         requestAnimationFrame(() => requestAnimationFrame(() => window.zoeReceipt($('.n-rec__c', box), j, i)))
       }
-      if (window.__snd) window.__snd('sheet')
     }
     window.addEventListener('click', e => {
       const c = e.target.closest('[data-m], [data-zv-m]')
@@ -488,7 +479,6 @@
       root.classList.toggle('zv-lock', on)
       btn.setAttribute('aria-expanded', on)
       box.setAttribute('aria-hidden', !on)
-      if (window.__snd) window.__snd(on ? 'sheet' : 'down')
     }
     btn.addEventListener('click', () => set(!root.classList.contains('n-menu')))
     window.addEventListener('click', e => {
@@ -503,7 +493,6 @@
     const qs = $$('.n-q')
     qs.forEach(q => $('button', q).addEventListener('click', () => {
       const open = !q.classList.contains('is-open')
-      if (window.__snd) window.__snd('page')
       qs.forEach(x => {
         const yes = x === q && open
         x.classList.toggle('is-open', yes)
@@ -597,68 +586,6 @@
     })
   }
 
-  function sound() {
-    const btn = $('#n-snd'), label = $('span', btn)
-    const SET = { tap: 0.5, tick: 0.28, knock: 0.4, sheet: 0.5, page: 0.42, down: 0.6, stamp: 0.9, bell: 0.45 }
-    const bufs = {}, skip = {}
-    let ctx = null, out = null, on = false, small = 0, played = 0
-    const load = n => fetch(`/next/s/${n}.mp3`)
-      .then(r => r.arrayBuffer())
-      .then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
-      .then(b => {
-        const d = b.getChannelData(0)
-        let i = 0
-        while (i < d.length && Math.abs(d[i]) < 0.004) i++
-        bufs[n] = b
-        skip[n] = Math.max(0, i / b.sampleRate - 0.002)
-      })
-      .catch(() => {})
-    const play = (n, k = 1) => {
-      const b = bufs[n]
-      if (!b) return
-      const t = ctx.currentTime
-      if (n === 'tick' || n === 'knock') {
-        if (t - small < 0.06) return
-        small = t
-      }
-      played = performance.now()
-      const src = ctx.createBufferSource(), g = ctx.createGain()
-      src.buffer = b
-      src.playbackRate.value = 0.96 + Math.random() * 0.08
-      g.gain.value = SET[n] * k * (0.85 + Math.random() * 0.15)
-      src.connect(g).connect(out)
-      src.start(0, skip[n])
-    }
-    window.__snd = (n, k) => {
-      if (on && ctx && SET[n]) play(n, k)
-    }
-    btn.addEventListener('click', () => {
-      on = !on
-      btn.setAttribute('aria-pressed', on)
-      label.textContent = on ? 'Sound on' : 'Sound off'
-      if (!on) return out.gain.setTargetAtTime(0, ctx.currentTime, 0.05)
-      played = performance.now()
-      if (ctx) {
-        ctx.resume()
-        out.gain.setTargetAtTime(0.8, ctx.currentTime, 0.05)
-        return play('bell', 0.7)
-      }
-      ctx = new (window.AudioContext || window.webkitAudioContext)()
-      out = ctx.createGain()
-      out.gain.value = 0.8
-      out.connect(ctx.destination)
-      Promise.all(Object.keys(SET).map(load)).then(() => on && play('bell', 0.7))
-    })
-    addEventListener('click', e => {
-      if (on && ctx && performance.now() - played > 90 && e.target.closest('a, button')) play('tap')
-    })
-    document.addEventListener('visibilitychange', () => {
-      if (!ctx) return
-      if (document.hidden) ctx.suspend()
-      else if (on) ctx.resume()
-    })
-  }
-
   function intro() {
     const box = $('#n-load'), m = $('#n-load-m')
     if (!box) return
@@ -701,7 +628,6 @@
     faq()
     words()
     magnet()
-    sound()
     const jobs = [pins(), clock(), grid(), approve(), cursor(), slide, drift]
     const loop = () => {
       jobs.forEach(f => f())
