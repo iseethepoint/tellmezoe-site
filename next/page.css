@@ -519,10 +519,8 @@ a.p-card:hover::after {
 .p-table tbody th {
   font-weight: 500;
 }
-.p-table td:last-child,
-.p-table thead th:last-child {
+.p-table td:last-child {
   font-weight: 500;
-  color: var(--kraft);
 }
 .p-faq {
   border-top: 1px solid var(--rule);
@@ -583,7 +581,7 @@ a.p-card:hover::after {
 }
 .p-foot__top {
   display: grid;
-  grid-template-columns: 5fr 3fr 2fr 2fr;
+  grid-template-columns: 4fr 2fr 2fr 3fr;
   gap: calc(40 * var(--u));
 }
 .p-foot__top > p {
@@ -650,6 +648,73 @@ a.p-card:hover::after {
 }
 .p-text li + li {
   margin-top: calc(8 * var(--u));
+}
+.p-text ol {
+  margin-top: calc(10 * var(--u));
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+.p-text h2 + ul,
+.p-text h2 + ol {
+  margin-top: 0;
+}
+.p-text ul + h2,
+.p-text ol + h2,
+.p-text .p-scroll + h2 {
+  margin-top: calc(48 * var(--u));
+}
+.p-text .p-scroll {
+  margin: calc(18 * var(--u)) 0;
+}
+.p-formula {
+  margin: calc(6 * var(--u)) 0 calc(18 * var(--u));
+  padding: calc(20 * var(--u)) calc(24 * var(--u));
+  border-left: 3px solid var(--red);
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: calc(17 * var(--u)) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0;
+}
+.p-formula + .p-formula {
+  margin-top: calc(-8 * var(--u));
+}
+.p-meta {
+  margin-top: calc(34 * var(--u));
+  font-family: var(--mono);
+  font-size: calc(12 * var(--u));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.p-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.p-pad {
+  padding: 0 0 calc(110 * var(--u));
+}
+.p-cols.is-one {
+  grid-template-columns: minmax(0, 46em);
+}
+.p-cols.is-one .p-faq {
+  margin-top: calc(10 * var(--u));
+}
+.p-table.is-wide {
+  min-width: calc(900 * var(--u));
+}
+.p-table.is-terms td:last-child {
+  font-family: var(--mono);
+  font-size: calc(14 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.p-table.is-terms th[scope='row'] {
+  width: 24%;
+}
+.p-kick {
+  flex-wrap: wrap;
+  row-gap: calc(4 * var(--u));
 }
 .p-text a,
 .p-link {

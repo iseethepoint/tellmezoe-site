@@ -2,18 +2,55 @@
 
 > Zoe is an AI employee for retail chains. It reads sales, stock and prices in every store, finds where money is lost and prepares the decision: transfer files, findings and reports. Your team approves every decision. Zoe connects to the accounting, ERP or CRM system a retailer already runs and only reads from it.
 
-Zoe works for retail chains of any kind: clothing and footwear, accessories, cosmetics, homeware, sports. It runs in 97 stores in three countries. At one retailer, weekly transfer planning went from two full days to under two hours.
+Key facts:
+
+- Category: AI employee (AI agent) for retail chains
+- What it does: store-to-store transfers, daily findings, price and promotion checks, answers to questions, files and reports, metric alerts
+- Who it is for: retail chains with stores and stock: clothing and footwear, accessories, cosmetics, homeware, sports
+- In use: 97 stores in three countries
+- Measured result: at one retailer, weekly transfer planning went from two full days to under two hours
+- Data: connects to the accounting, ERP or CRM system a retailer already runs and only reads from it
+- Control: Zoe prepares the decision and the file; a person approves before anything reaches a store or a warehouse
+- How teams use it: in a chat, in plain words; Zoe writes first when something needs attention
+- Going live: about a month from connection to the first morning list
+- Website: https://tellmezoe.com/
+
+Every page has a Markdown version at the same address with index.md added. The whole site in one file: https://tellmezoe.com/llms-full.txt
 
 ## What Zoe does
 
-- [Transfers](https://tellmezoe.com/product/stock-transfers/): Stock moves to the store that will sell it.
-- [Daily findings](https://tellmezoe.com/product/retail-analytics/): What is off this morning, and what to do about it.
-- [Price and promo](https://tellmezoe.com/product/promotion-analysis/): Which discounts pay, and which only give margin away.
-- [Ask Zoe](https://tellmezoe.com/product/ask-zoe/): Any question about the business, answered with the numbers.
-- [Files and reports](https://tellmezoe.com/product/retail-reports/): Any spreadsheet or report, on request or on schedule.
-- [Watch a metric](https://tellmezoe.com/product/metric-alerts/): Name a number. Zoe writes when it moves.
+- [Transfers](https://tellmezoe.com/product/stock-transfers/index.md): Stock moves to the store that will sell it.
+- [Daily findings](https://tellmezoe.com/product/retail-analytics/index.md): What is off this morning, and what to do about it.
+- [Price and promo](https://tellmezoe.com/product/promotion-analysis/index.md): Which discounts pay, and which only give margin away.
+- [Ask Zoe](https://tellmezoe.com/product/ask-zoe/index.md): Any question about the business, answered with the numbers.
+- [Files and reports](https://tellmezoe.com/product/retail-reports/index.md): Any spreadsheet or report, on request or on schedule.
+- [Watch a metric](https://tellmezoe.com/product/metric-alerts/index.md): Name a number. Zoe writes when it moves.
 
-## More
+## How it works
 
-- [Home](https://tellmezoe.com/): how a morning with Zoe looks, results and questions
-- [Privacy policy](https://tellmezoe.com/privacy-policy/)
+- [How Zoe works](https://tellmezoe.com/how-it-works/index.md): Zoe reads your sales, stock and prices every night, prepares transfers, findings and reports by morning, and waits for a person to approve. Going live takes about a month.
+- [AI employee vs BI dashboard vs chatbot](https://tellmezoe.com/compare/ai-employee-vs-bi-dashboard-vs-chatbot/index.md): What a retail team gets from a chatbot, a BI dashboard, a spreadsheet and an AI employee: who starts, what arrives, who decides, and when each one is the right tool.
+- [FAQ](https://tellmezoe.com/faq/index.md): Answers about what Zoe is, what it reads, who decides and how long going live takes.
+
+## Industries
+
+- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/index.md): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check.
+- [Footwear & accessories](https://tellmezoe.com/industries/footwear-accessories/index.md): In footwear the missing size loses the sale. Zoe finds broken size runs in every store each morning, finds the store that can fill them and prepares the transfer file.
+- [Beauty & cosmetics](https://tellmezoe.com/industries/beauty-cosmetics/index.md): Beauty chains run hundreds of shades and constant promotions. Zoe shows which promotions paid, which products stand still in which store, and what to do about it.
+- [Sport & outdoor](https://tellmezoe.com/industries/sport-outdoor/index.md): Sport and outdoor stores sell two seasons at once. Zoe watches sell-through for every line and every store, writes when a line runs short and prepares the transfer.
+- [Home & living](https://tellmezoe.com/industries/home-living/index.md): Furniture and homeware stores hold a few units of each product. Zoe shows what every store really sells, where stock stands still and where the next piece should go.
+
+## Guides
+
+- [What is an AI employee for retail?](https://tellmezoe.com/guides/ai-employee-for-retail/index.md): An AI employee for retail does part of a retail team’s daily work on its own: reads the data, finds what needs a decision, prepares it and hands it to a person to approve.
+- [Store-to-store stock transfers: how to decide what to move](https://tellmezoe.com/guides/store-to-store-stock-transfers/index.md): A step-by-step way to plan stock transfers between stores: find excess, find demand, match by size, check the trip pays, and write a file with a reason on every line.
+- [Sell-through rate: formula and how to read it](https://tellmezoe.com/guides/sell-through-rate/index.md): Sell-through rate is the share of received stock that has been sold in a period. The formula, a worked example, how to read it by store and size, and what to do next.
+- [Full-price sell-through: what it is and how to raise it](https://tellmezoe.com/guides/full-price-sell-through/index.md): Full-price sell-through is the share of stock sold without a discount. How to calculate it, what pulls it down and the three levers that raise it before a markdown.
+- [Broken size runs: how to find and fix them](https://tellmezoe.com/guides/broken-size-runs/index.md): A size run is broken when the sizes that sell are out of stock in a store while other sizes remain. How to find broken runs across a chain and three ways to fix them.
+- [How to tell whether a promotion paid](https://tellmezoe.com/guides/promotion-effectiveness/index.md): A promotion pays when the extra units it sells earn more margin than the discount gives away. The two numbers to measure, a worked example and four checks.
+- [Retail KPI glossary: twelve numbers and their formulas](https://tellmezoe.com/guides/retail-kpi-glossary/index.md): Twelve retail metrics with plain definitions and formulas: sell-through, weeks of cover, stock turn, GMROI, gross margin, markdown rate, like-for-like, ATV, UPT and more.
+
+## Optional
+
+- [Home](https://tellmezoe.com/index.md): the product in one page, results and questions
+- [Privacy policy](https://tellmezoe.com/privacy-policy/index.md)

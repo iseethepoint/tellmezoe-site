@@ -1175,8 +1175,12 @@ video {
   opacity: 0;
   transition: opacity 0.3s, max-height 0.6s var(--ease), margin 0.6s var(--ease);
 }
+.n-field__t a {
+  white-space: nowrap;
+  border-bottom: 1px solid currentColor;
+}
 .n-fields li.is-on p {
-  max-height: 9em;
+  max-height: 11em;
   margin-top: calc(14 * var(--u));
   opacity: 1;
   transition: opacity 0.7s 0.35s, max-height 0.6s var(--ease), margin 0.6s var(--ease);
@@ -1439,7 +1443,7 @@ main .n-light em,
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 5fr 2fr 2fr 3fr;
+  grid-template-columns: 4fr 2fr 2fr 2fr 2fr;
   gap: calc(40 * var(--u));
   padding-top: calc(40 * var(--u));
   border-top: 1px solid rgba(17, 18, 13, 0.22);
@@ -2016,6 +2020,9 @@ main .n-light em,
   .n-foot__top {
     grid-template-columns: 1fr 1fr;
     gap: calc(30 * var(--u)) calc(16 * var(--u));
+  }
+  .n-foot__top > p {
+    grid-column: 1 / -1;
   }
   .n-foot__top p {
     grid-column: 1 / -1;
