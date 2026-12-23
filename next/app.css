@@ -1531,9 +1531,6 @@ main .n-light em,
   opacity: 1;
 }
 
-@view-transition {
-  navigation: auto;
-}
 @media (max-width: 767.98px) {
   :root {
     --u: calc(100vw / 375);
