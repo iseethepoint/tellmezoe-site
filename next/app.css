@@ -13,7 +13,7 @@
 @font-face {
   font-family: Bodoni;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400 900;
   font-display: swap;
   src: url(/next/f/BodoniModa-Italic.ttf) format('truetype');
 }
@@ -124,40 +124,11 @@ video {
   line-height: 1;
   letter-spacing: -0.07em;
   font-variant-numeric: tabular-nums;
-  pointer-events: none;
-  animation: n-lift 1.1s cubic-bezier(0.76, 0, 0.24, 1) 1.1s both;
-}
-.n-quick {
-  --wait: 0.15s;
-}
-.n-quick #n-load {
-  display: none;
-}
-@keyframes n-lift {
-  from {
-    clip-path: inset(0);
-  }
-  to {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
+  clip-path: inset(0);
+  transition: clip-path 1.1s cubic-bezier(0.76, 0, 0.24, 1);
 }
 #n-load b {
-  display: flex;
   font-weight: 500;
-}
-#n-load b > span {
-  height: 1em;
-  overflow: hidden;
-}
-#n-load b > span > span {
-  display: block;
-  animation: n-tick 1s steps(3) both;
-}
-@keyframes n-tick {
-  to {
-    transform: translateY(-75%);
-  }
 }
 #n-load b i {
   font-style: normal;
@@ -168,10 +139,14 @@ video {
   left: var(--m);
   bottom: calc(34 * var(--u));
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(12 * var(--u));
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(235, 229, 214, 0.7);
+}
+#n-load.is-out {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
 }
 
 #n-top {
@@ -214,13 +189,13 @@ video {
   cursor: pointer;
   gap: calc(12 * var(--u));
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(12 * var(--u));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .n-clock b {
   font-family: var(--sans);
-  font-size: max(14px, calc(19 * var(--u)));
+  font-size: calc(19 * var(--u));
   font-weight: 500;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -246,7 +221,7 @@ video {
   display: flex;
   gap: calc(28 * var(--u));
   margin-left: auto;
-  font-size: max(13px, calc(14 * var(--u)));
+  font-size: calc(14 * var(--u));
   letter-spacing: -0.015em;
 }
 #n-top nav a {
@@ -271,7 +246,7 @@ video {
   padding: calc(12 * var(--u)) calc(20 * var(--u));
   border-radius: calc(40 * var(--u));
   background: var(--red);
-  font-size: max(13px, calc(14 * var(--u)));
+  font-size: calc(14 * var(--u));
   letter-spacing: -0.015em;
   color: #fff;
   transition: color 0.4s;
@@ -343,7 +318,7 @@ video {
   height: 1px;
   background: rgba(235, 229, 214, 0.2);
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(10 * var(--u));
   letter-spacing: 0.08em;
   color: var(--bone);
   transition: color 0.4s, background 0.4s;
@@ -445,7 +420,7 @@ video {
 .n-kick {
   max-width: 34ch;
   margin: 0;
-  font-size: max(14px, calc(20 * var(--u)));
+  font-size: calc(20 * var(--u));
   font-weight: 300;
   line-height: 1.4;
   letter-spacing: -0.012em;
@@ -468,14 +443,14 @@ video {
   opacity: calc(1 - var(--p2, 0));
 }
 .n-hero__film video {
-  transform: translateY(-6%) scale(calc(1.06 + var(--p, 0) * 0.14));
-  filter: brightness(calc(1.04 - var(--p1, 0) * 0.62));
+  transform: scale(calc(1.06 + var(--p, 0) * 0.14));
+  filter: saturate(0.86) contrast(1.06) brightness(calc(0.68 - var(--p1, 0) * 0.34));
 }
 .n-hero__film::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(12, 12, 11, 0.72), rgba(12, 12, 11, 0) 24%, rgba(12, 12, 11, 0) 46%, rgba(12, 12, 11, 0.62) 70%, rgba(12, 12, 11, 0.96) 91%), linear-gradient(270deg, rgba(12, 12, 11, 0.86), rgba(12, 12, 11, 0.6) 24%, rgba(12, 12, 11, 0) 46%);
+  background: radial-gradient(ellipse at 58% 42%, rgba(17, 18, 13, 0) 18%, rgba(17, 18, 13, 0.8) 88%), linear-gradient(180deg, rgba(17, 18, 13, 0.6), rgba(17, 18, 13, 0) 30%, rgba(17, 18, 13, 0) 58%, rgba(17, 18, 13, 0.9));
 }
 .n-hero__h {
   position: absolute;
@@ -504,7 +479,7 @@ video {
   display: inline-block;
   transform: translateY(125%) rotate(9deg);
   transform-origin: 0 100%;
-  animation: n-up 1.3s var(--ease) calc(var(--wait, 1.4s) + var(--c) * 24ms) forwards;
+  animation: n-up 1.3s var(--ease) calc(1.7s + var(--c) * 24ms) forwards;
 }
 @keyframes n-up {
   to { transform: none; }
@@ -513,12 +488,12 @@ video {
   position: absolute;
   right: var(--m);
   top: 34%;
-  width: max(208px, calc(310 * var(--u)));
+  width: calc(310 * var(--u));
   opacity: calc(1 - var(--p, 0) * 4.4);
 }
 .n-hero__side p {
   margin: 0 0 calc(26 * var(--u));
-  font-size: max(14px, calc(19 * var(--u)));
+  font-size: calc(19 * var(--u));
   font-weight: 300;
   line-height: 1.36;
   letter-spacing: -0.012em;
@@ -528,9 +503,10 @@ video {
   justify-content: space-between;
   padding-top: calc(14 * var(--u));
   border-top: 1px solid rgba(235, 229, 214, 0.4);
-  font-size: max(14px, calc(17 * var(--u)));
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .n-hero__say {
   position: absolute;
@@ -624,7 +600,7 @@ video {
   display: block;
   max-width: 30ch;
   margin-top: calc(30 * var(--u));
-  font-size: max(14px, calc(20 * var(--u)));
+  font-size: calc(20 * var(--u));
   font-weight: 300;
   line-height: 1.4;
   letter-spacing: -0.012em;
@@ -647,7 +623,7 @@ video {
   display: flex;
   gap: calc(28 * var(--u));
   font-family: var(--mono);
-  font-size: max(12px, calc(13.5 * var(--u)));
+  font-size: calc(13 * var(--u));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(235, 229, 214, 0.8);
@@ -666,12 +642,12 @@ video {
 
 #n-ledger {
   position: relative;
-  margin-top: -42vh;
   padding: calc(130 * var(--u)) var(--m);
 }
 .n-ledger__h {
+  max-width: 21ch;
   margin: 0;
-  font-size: calc(62 * var(--u));
+  font-size: calc(66 * var(--u));
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -697,16 +673,18 @@ video {
   padding: calc(14 * var(--u)) 0;
   border-top: 0;
   background: var(--ink);
-  font-size: max(14px, calc(18 * var(--u)));
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: rgba(235, 229, 214, 0.7);
-  font-weight: 300;
 }
 .n-row > :first-child {
-  font-size: max(14px, calc(18 * var(--u)));
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: rgba(235, 229, 214, 0.74);
-  font-weight: 300;
 }
 .n-was {
   position: relative;
@@ -792,8 +770,7 @@ video {
   -webkit-tap-highlight-color: transparent;
 }
 .n-slot:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: calc(8 * var(--u));
+  outline: 0;
 }
 .n-slot > span {
   position: absolute;
@@ -813,16 +790,17 @@ video {
   height: auto;
   padding: calc(20 * var(--u));
   clip-path: none;
-  font-size: max(14px, calc(18 * var(--u)));
+  font-size: calc(18 * var(--u));
   text-align: left;
 }
 .n-hint {
   margin: calc(46 * var(--u)) 0 0;
-  font-size: max(14px, calc(18 * var(--u)));
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(13 * var(--u));
+  letter-spacing: 0.12em;
   text-align: center;
+  text-transform: uppercase;
   color: rgba(235, 229, 214, 0.74);
-  font-weight: 300;
 }
 .n-sent {
   display: flex;
@@ -830,57 +808,17 @@ video {
   gap: calc(10 * var(--u));
   margin-top: calc(22 * var(--u));
   font-family: var(--mono);
-  font-size: max(12px, calc(13.5 * var(--u)));
+  font-size: calc(13 * var(--u));
   letter-spacing: 0.02em;
 }
-#n-ask {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 100vh;
-  padding: min(104 * var(--u), 12vh) var(--m) calc(50 * var(--u));
-  background: var(--ink);
-}
-#n-ask .a-ask {
-  width: 100%;
-}
-.z-ask .n-read__k {
-  transform: translateY(-56px);
-}
-.n-sent button {
-  background: none;
-  font: inherit;
-  letter-spacing: inherit;
+.n-sent span {
   padding: calc(11 * var(--u)) calc(18 * var(--u));
   border: 1px solid rgba(235, 229, 214, 0.34);
   border-radius: calc(40 * var(--u));
   color: rgba(235, 229, 214, 0.7);
   transition: background 0.5s, color 0.5s, border-color 0.5s, transform 0.7s var(--ease);
 }
-.n-sent button i {
-  margin-left: calc(9 * var(--u));
-  font-style: normal;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-.n-sent button.is-on i {
-  opacity: 1;
-}
-.n-log b button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(241, 236, 225, 0.36);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-.n-sent button.is-on {
-  cursor: pointer;
+.n-sent span.is-on {
   border-color: var(--bone);
   background: var(--bone);
   color: var(--ink);
@@ -889,7 +827,7 @@ video {
 
 #n-act {
   position: relative;
-  height: 100vh;
+  height: 88vh;
   overflow: hidden;
 }
 #n-act > video {
@@ -900,7 +838,7 @@ video {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--ink), rgba(12, 12, 11, 0) 22%, rgba(12, 12, 11, 0) 44%, rgba(12, 12, 11, 0.78) 74%, var(--ink) 97%), linear-gradient(90deg, rgba(12, 12, 11, 0.5), rgba(12, 12, 11, 0) 60%);
+  background: linear-gradient(180deg, var(--ink), rgba(12, 12, 11, 0.25) 26%, rgba(12, 12, 11, 0.82) 62%, var(--ink) 96%);
 }
 .n-act__say {
   position: absolute;
@@ -931,7 +869,7 @@ video {
 .n-log time,
 .n-log i {
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(12 * var(--u));
   font-style: normal;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -943,39 +881,15 @@ video {
   letter-spacing: -0.035em;
 }
 .n-log span {
-  font-size: max(14px, calc(18 * var(--u)));
+  font-size: calc(18 * var(--u));
   font-weight: 300;
   letter-spacing: -0.012em;
   color: rgba(235, 229, 214, 0.86);
 }
-.n-log button:disabled {
-  text-decoration: none;
-  cursor: default;
-}
-.n-log li:not(.is-sent) i,
-.n-log .is-sent .n-yes {
-  display: none;
-}
-.n-yes {
-  padding: calc(9 * var(--u)) calc(18 * var(--u));
-  border: 1px solid var(--bone);
-  border-radius: calc(40 * var(--u));
-  background: none;
-  font: inherit;
-  font-size: max(13px, calc(15 * var(--u)));
-  letter-spacing: -0.01em;
-  color: var(--bone);
-  cursor: pointer;
-  transition: background 0.3s, color 0.3s;
-}
-.n-yes:hover {
-  background: var(--bone);
-  color: var(--ink);
-}
 .n-log i {
   padding: calc(4 * var(--u)) calc(10 * var(--u));
   border: 1.5px solid var(--red);
-  font-size: max(12px, calc(13.5 * var(--u)));
+  font-size: calc(13 * var(--u));
   font-weight: 700;
   color: var(--red);
   rotate: -4deg;
@@ -1011,12 +925,13 @@ video {
   border: 0;
   border-bottom: 1.5px solid transparent;
   background: none;
-  font-size: max(14px, calc(18 * var(--u)));
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(12 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   opacity: 0.6;
   cursor: pointer;
   transition: opacity 0.3s, border-color 0.3s;
-  font-weight: 300;
 }
 .n-desks button.is-on {
   border-bottom-color: var(--red);
@@ -1108,7 +1023,7 @@ video {
 }
 .n-say p {
   margin: 0;
-  font-size: max(14px, calc(18 * var(--u)));
+  font-size: calc(18 * var(--u));
   font-weight: 300;
   line-height: 1.42;
   letter-spacing: -0.012em;
@@ -1116,7 +1031,7 @@ video {
 }
 #n-fields {
   position: relative;
-  padding: 0 var(--m) calc(50 * var(--u));
+  padding: 0 var(--m) calc(170 * var(--u));
 }
 .n-fields__head {
   display: grid;
@@ -1128,7 +1043,7 @@ video {
 .n-fields__head p {
   max-width: 44ch;
   margin: 0;
-  font-size: max(14px, calc(18 * var(--u)));
+  font-size: calc(18 * var(--u));
   font-weight: 300;
   line-height: 1.42;
   letter-spacing: -0.012em;
@@ -1193,13 +1108,13 @@ video {
   display: block;
   margin-bottom: calc(10 * var(--u));
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(11 * var(--u));
   letter-spacing: 0.08em;
   color: rgba(235, 229, 214, 0.6);
 }
 .n-field__t b {
   display: block;
-  font-size: max(14px, calc(19 * var(--u)));
+  font-size: calc(19 * var(--u));
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1213,7 +1128,7 @@ video {
   max-height: 0;
   margin: 0;
   overflow: hidden;
-  font-size: max(14px, calc(17 * var(--u)));
+  font-size: calc(17 * var(--u));
   font-weight: 300;
   line-height: 1.4;
   letter-spacing: -0.012em;
@@ -1253,7 +1168,7 @@ video {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(12, 12, 11, 0.8), rgba(12, 12, 11, 0.66) 46%, rgba(12, 12, 11, 0.5) 62%, rgba(12, 12, 11, 0.06) 80%, rgba(12, 12, 11, 0.24));
+  background: radial-gradient(ellipse at 40% 55%, rgba(17, 18, 13, 0.2), rgba(17, 18, 13, 0.78));
 }
 .n-door {
   position: absolute;
@@ -1313,7 +1228,7 @@ video {
   padding: calc(24 * var(--u)) calc(34 * var(--u));
   border-radius: calc(60 * var(--u));
   background: var(--red);
-  font-size: max(14px, calc(18 * var(--u)));
+  font-size: calc(18 * var(--u));
   letter-spacing: -0.015em;
   color: #fff;
   transition: color 0.4s;
@@ -1350,7 +1265,7 @@ main .n-light em,
   grid-template-columns: 7fr 5fr;
   gap: calc(20 * var(--u));
   align-items: end;
-  margin-top: calc(30 * var(--u));
+  margin-top: calc(90 * var(--u));
 }
 .n-worth__own b {
   display: block;
@@ -1387,10 +1302,11 @@ main .n-light em,
 .n-worth small {
   display: block;
   margin-top: calc(22 * var(--u));
-  font-size: max(14px, calc(18 * var(--u)));
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: rgba(17, 18, 13, 0.62);
-  font-weight: 300;
 }
 .n-worth__more {
   margin: 0;
@@ -1404,7 +1320,7 @@ main .n-light em,
   align-items: baseline;
   padding: calc(24 * var(--u)) 0;
   border-top: 1px solid rgba(17, 18, 13, 0.24);
-  font-size: max(14px, calc(19 * var(--u)));
+  font-size: calc(19 * var(--u));
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
@@ -1416,7 +1332,7 @@ main .n-light em,
 }
 .n-worth__more li:last-child {
   display: block;
-  font-size: max(13px, calc(14 * var(--u)));
+  font-size: calc(14 * var(--u));
   font-weight: 300;
   line-height: 1.45;
   color: rgba(17, 18, 13, 0.68);
@@ -1450,7 +1366,7 @@ main .n-light em,
 }
 .n-q button i {
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(12 * var(--u));
   font-style: normal;
   letter-spacing: 0.12em;
   color: rgba(17, 18, 13, 0.6);
@@ -1473,7 +1389,7 @@ main .n-light em,
   max-width: 54ch;
   margin: 0 0 0 calc((100% - 20 * var(--u)) / 6 + 16.7 * var(--u));
   padding: 0 0 calc(40 * var(--u));
-  font-size: max(14px, calc(21 * var(--u)));
+  font-size: calc(21 * var(--u));
   font-weight: 300;
   line-height: 1.4;
   letter-spacing: -0.012em;
@@ -1492,7 +1408,7 @@ main .n-light em,
   gap: calc(40 * var(--u));
   padding-top: calc(40 * var(--u));
   border-top: 1px solid rgba(17, 18, 13, 0.22);
-  font-size: max(14px, calc(16 * var(--u)));
+  font-size: calc(16 * var(--u));
   letter-spacing: -0.015em;
 }
 .n-foot__top p {
@@ -1504,9 +1420,11 @@ main .n-light em,
 }
 .n-foot__top h6 {
   margin: 0 0 calc(18 * var(--u));
-  font-size: max(14px, calc(18 * var(--u)));
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: rgba(17, 18, 13, 0.62);
 }
 .n-foot__top a {
@@ -1534,10 +1452,11 @@ main .n-light em,
   gap: calc(20 * var(--u));
   padding-top: calc(18 * var(--u));
   border-top: 1px solid rgba(17, 18, 13, 0.22);
-  font-size: max(13px, calc(16 * var(--u)));
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: rgba(17, 18, 13, 0.7);
-  font-weight: 300;
 }
 
 #n-cur {
@@ -1607,7 +1526,7 @@ main .n-light em,
     margin-left: auto;
   }
   .n-clock {
-    font-size: calc(12 * var(--u));
+    font-size: calc(11 * var(--u));
   }
   .n-cta {
     padding: calc(10 * var(--u)) calc(14 * var(--u));
@@ -1629,9 +1548,6 @@ main .n-light em,
     bottom: calc(196 * var(--u));
     font-size: calc(50 * var(--u));
     line-height: 0.96;
-  }
-  .n-hero__film video {
-    object-position: 42% 50%;
   }
   .n-hero__side {
     left: var(--m);
@@ -1685,7 +1601,7 @@ main .n-light em,
     bottom: calc(18 * var(--u));
     flex-wrap: wrap;
     gap: calc(6 * var(--u)) calc(14 * var(--u));
-    font-size: calc(11 * var(--u));
+    font-size: calc(9 * var(--u));
   }
   .n-ledger__h,
   .n-act__say,
@@ -1719,6 +1635,12 @@ main .n-light em,
   }
   .n-approve__head {
     display: block;
+  }
+  .n-count {
+    margin-top: calc(24 * var(--u));
+  }
+  .n-count b {
+    font-size: calc(60 * var(--u));
   }
   .n-hooks {
     flex-direction: column;
@@ -1763,7 +1685,7 @@ main .n-light em,
   }
   .n-log time,
   .n-log i {
-    font-size: calc(11 * var(--u));
+    font-size: calc(10 * var(--u));
   }
   .n-rail__head,
   .n-fields__head {
@@ -1812,8 +1734,7 @@ main .n-light em,
     gap: calc(18 * var(--u));
   }
   .n-desks button {
-    font-size: calc(15 * var(--u));
-    white-space: nowrap;
+    font-size: calc(11 * var(--u));
   }
   .n-rod {
     display: block;
@@ -1844,7 +1765,7 @@ main .n-light em,
     white-space: nowrap;
     margin-top: calc(6 * var(--u));
     font-family: var(--mono);
-    font-size: calc(12 * var(--u));
+    font-size: calc(11 * var(--u));
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(241, 236, 225, 0.6);
@@ -1872,7 +1793,7 @@ main .n-light em,
     margin-right: auto;
     font-family: var(--mono);
     font-style: normal;
-    font-size: calc(11 * var(--u));
+    font-size: calc(10 * var(--u));
     letter-spacing: 0.1em;
     color: rgba(241, 236, 225, 0.6);
   }
@@ -2023,16 +1944,9 @@ main .n-light em,
   .n-door {
     font-size: calc(92 * var(--u));
   }
-  .z-ask .n-read__copy {
-    bottom: calc(70 * var(--u) + 56px);
-  }
   .n-open__in {
-    top: auto;
-    bottom: calc(96 * var(--u));
+    top: 22%;
     transform: none;
-  }
-  .n-open__pin::after {
-    background: linear-gradient(0deg, rgba(12, 12, 11, 0.86) 18%, rgba(12, 12, 11, 0.6) 42%, rgba(12, 12, 11, 0.06) 64%, rgba(12, 12, 11, 0.3));
   }
   .n-open__in h2 {
     font-size: calc(66 * var(--u));
@@ -2043,9 +1957,9 @@ main .n-light em,
     font-size: calc(15 * var(--u));
   }
   .n-sold {
-    right: calc(36 * var(--u));
-    top: 19%;
-    width: calc(158 * var(--u));
+    right: calc(40 * var(--u));
+    top: 56%;
+    width: calc(150 * var(--u));
   }
   #n-faq h2 {
     margin-bottom: calc(40 * var(--u));
@@ -2087,17 +2001,34 @@ main .n-light em,
   #n-grain {
     animation: none;
   }
-  #n-load {
-    display: none;
-  }
-  #n-ledger {
-    margin-top: 0;
-  }
   .n-h > span > span,
   .n-hero__h .c {
     transform: none;
     animation: none;
   }
+}
+
+#zv-book {
+  --serif: Bodoni, Didot, 'Times New Roman', serif;
+}
+#zv-book .zv-book__side {
+  background: #0c0c0b;
+  color: #f1ece1;
+}
+#zv-book .zv-book__side h2,
+#zv-book .zv-book__side h2 em,
+#zv-book .zv-book__side p,
+#zv-book .zv-book__side li {
+  color: #f1ece1;
+}
+#zv-book .zv-book__side .zv-tag {
+  color: rgba(241, 236, 225, 0.8);
+}
+#zv-book .zv-book__side .zv-tag::before {
+  background: #f0422a;
+}
+#zv-book .zv-book__side li {
+  border-top-color: rgba(241, 236, 225, 0.3);
 }
 
 #n-dr {
@@ -2159,7 +2090,7 @@ main .n-light em,
   align-items: center;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(11 * var(--u));
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(17, 18, 13, 0.7);
@@ -2207,7 +2138,7 @@ main .n-light em,
 .n-dr__p {
   max-width: 46ch;
   margin: calc(28 * var(--u)) 0 0;
-  font-size: max(14px, calc(19 * var(--u)));
+  font-size: calc(19 * var(--u));
   font-weight: 300;
   line-height: 1.42;
   letter-spacing: -0.012em;
@@ -2254,7 +2185,7 @@ main .n-light em,
   grid-row: 1 / 3;
   padding-top: calc(7 * var(--u));
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(11 * var(--u));
   letter-spacing: 0.12em;
   color: rgba(17, 18, 13, 0.6);
 }
@@ -2266,7 +2197,7 @@ main .n-light em,
 }
 .n-dr__b span {
   margin-top: calc(6 * var(--u));
-  font-size: max(14px, calc(16 * var(--u)));
+  font-size: calc(16 * var(--u));
   font-weight: 300;
   line-height: 1.4;
   color: rgba(17, 18, 13, 0.78);
@@ -2278,7 +2209,7 @@ main .n-light em,
   padding: calc(16 * var(--u)) 0;
   border-top: 1px solid rgba(17, 18, 13, 0.22);
   border-bottom: 1px solid rgba(17, 18, 13, 0.22);
-  font-size: max(14px, calc(16 * var(--u)));
+  font-size: calc(16 * var(--u));
   letter-spacing: -0.015em;
   color: var(--ink);
 }
@@ -2299,7 +2230,7 @@ main .n-light em,
   padding: calc(24 * var(--u)) calc(30 * var(--u));
   border-radius: calc(60 * var(--u));
   background: var(--ink);
-  font-size: max(14px, calc(18 * var(--u)));
+  font-size: calc(18 * var(--u));
   letter-spacing: -0.015em;
   color: var(--bone);
   overflow: hidden;
@@ -2355,6 +2286,9 @@ main .n-light em,
 #n-open .n-grade {
   filter: saturate(0.8) contrast(1.06) brightness(0.7);
 }
+.n-open__pin::after {
+  background: linear-gradient(90deg, rgba(12, 12, 11, 0.62), rgba(12, 12, 11, 0.16) 60%, rgba(12, 12, 11, 0.3));
+}
 
 .n-clock u {
   display: none;
@@ -2362,12 +2296,9 @@ main .n-light em,
   padding: calc(5 * var(--u)) calc(9 * var(--u));
   border: 1px solid currentColor;
   border-radius: calc(20 * var(--u));
-  font-family: var(--sans);
-  font-size: calc(13 * var(--u));
-  letter-spacing: -0.01em;
+  font-size: calc(10 * var(--u));
   text-decoration: none;
   opacity: 0.8;
-  text-transform: none;
 }
 #n-day {
   position: fixed;
@@ -2423,7 +2354,7 @@ main .n-light em,
 }
 #n-day time {
   font-family: var(--mono);
-  font-size: max(12px, calc(12.5 * var(--u)));
+  font-size: calc(12 * var(--u));
   letter-spacing: 0.12em;
   color: rgba(235, 229, 214, 0.7);
 }
@@ -2449,7 +2380,7 @@ main .n-light em,
     font-size: calc(27 * var(--u));
   }
   #n-day time {
-    font-size: calc(11 * var(--u));
+    font-size: calc(10 * var(--u));
   }
 }
 
@@ -2526,11 +2457,6 @@ a.n-slot.is-note {
 }
 .n-faq__cta .n-slot {
   width: calc(250 * var(--u));
-}
-@media (min-width: 768px) {
-  .n-ledger__h em {
-    display: block;
-  }
 }
 @media (max-width: 767.98px) {
   .n-ledger__top {

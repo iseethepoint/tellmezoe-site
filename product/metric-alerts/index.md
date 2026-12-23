@@ -17,7 +17,9 @@ Tell Zoe what matters to you this season: sell-through on a new line, margin in 
 
 There is no daily digest to skim. A message arrives when the condition is met, and it says what changed and where.
 
-## What to expect
+## Name it. Zoe keeps watch.
+
+Name a number. Zoe writes when it moves. Zoe prepares the work; your team makes the call.
 
 ### Your thresholds
 

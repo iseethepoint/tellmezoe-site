@@ -17,7 +17,9 @@ Weekly and monthly reports take hours of skilled people’s time, and they descr
 
 “Send sales by brand every Monday.” That is the whole setup. Zoe remembers the schedule for your team and sends the report on its own.
 
-## What to expect
+## Ask once. Get it every week.
+
+Any spreadsheet or report, on request or on schedule. Zoe prepares the work; your team makes the call.
 
 ### Spreadsheets and PDFs
 

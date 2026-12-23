@@ -19,7 +19,9 @@ Zoe works in the chats your team already uses, so there is no new program to lea
 
 Access follows your structure: each group sees money only for its own stores and brands.
 
-## What to expect
+## Ask anything. Get the number.
+
+Any question about the business, answered with the numbers. Zoe prepares the work; your team makes the call.
 
 ### Plain words
 
@@ -31,7 +33,7 @@ You can see the data behind the answer.
 
 ### Follow-up questions
 
-Ask why, ask by store, ask for one size.
+Ask why, ask by store, ask for last year.
 
 ## Fair questions, straight answers.
 

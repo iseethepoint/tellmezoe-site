@@ -53,7 +53,7 @@ About a month from connection to the first morning list. Your team gives read ac
 
 Zoe reads sales, stock and prices from your ERP and tills. What is on the shelf changes. The work does not.
 
-- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check.
+- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check..
 - [Footwear & accessories](https://tellmezoe.com/industries/footwear-accessories/): In footwear the missing size loses the sale.
 - [Beauty & cosmetics](https://tellmezoe.com/industries/beauty-cosmetics/): Beauty chains run hundreds of shades and constant promotions.
 - [Home & living](https://tellmezoe.com/industries/home-living/): Furniture and homeware stores hold a few units of each product.

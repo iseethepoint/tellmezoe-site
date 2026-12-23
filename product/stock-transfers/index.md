@@ -4,7 +4,7 @@ Zoe compares what every store holds with what it actually sells, size by size. W
 
 ## Why transfer planning takes days
 
-One size of one product in one store is one line. A chain of 40 stores with 18,000 product sizes has 720,000 of them, and sales, stock and prices change in every one, every day.
+One size of one product in one store is one line. A chain of 40 stores with 18,000 products has 720,000 of them, and sales, stock and prices change in every one, every day.
 
 In most chains the transfer plan is still built by hand, in spreadsheets. It takes days, and by the time it is ready the picture has changed. One store sits on stock it cannot sell while the next one has run out of the same size.
 
@@ -25,7 +25,9 @@ Zoe prepares the plan. People check it and send it to the stores. Nothing moves 
 
 The weekly transfer plan used to take two full days of work in spreadsheets. With Zoe it takes under two hours: the file arrives ready, and the team checks and sends it.
 
-## What to expect
+## Right stock, right store.
+
+Stock moves to the store that will sell it. Zoe prepares the work; your team makes the call.
 
 ### Only moves that pay
 
