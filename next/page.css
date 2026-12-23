@@ -300,9 +300,6 @@ em {
   letter-spacing: 0.04em;
   color: var(--soft);
 }
-.p-try {
-  scroll-margin-top: var(--bar);
-}
 .p-body {
   padding-top: calc(110 * var(--u));
   padding-bottom: calc(120 * var(--u));
@@ -400,7 +397,8 @@ em {
   padding-top: calc(20 * var(--u));
 }
 .p-band.p-try {
-  padding: calc(70 * var(--u)) 0 calc(110 * var(--u));
+  scroll-margin-top: calc(-38 * var(--u));
+  padding: min(28 * var(--u), 4vh) 0 calc(110 * var(--u));
 }
 .p-h {
   font-size: calc(100 * var(--u));
