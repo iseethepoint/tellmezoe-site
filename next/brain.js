@@ -10,6 +10,7 @@
   const big = x => (Math.abs(x) < 10000 ? eur(x) : (x < 0 ? '−' : '') + '€' + (Math.abs(x) / 1000).toFixed(1) + 'k')
   const pct = x => (x < 0 ? '−' : '') + Math.abs(Math.round(x * 100)) + '%'
   const sign = x => (Math.round(x * 100) > 0 ? '+' : '') + pct(x)
+  const said = x => (Math.round(x * 100) === 0 ? 'level' : `${pct(Math.abs(x))} ${x < 0 ? 'behind' : 'ahead'}`)
   const word = n => WORDS[n - 1] || String(n)
   const cap = s => s[0].toUpperCase() + s.slice(1)
   const list = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1])
@@ -54,14 +55,14 @@
     ['report', /report|\bfile\b|excel|spreadsheet|export|xlsx|csv|\btable\b|\bpdf\b/]]
 
   const LACKS = [
-    [/last (year|season|month|quarter)|year on year|\byoy\b|previous (year|season|month)|vs last|\bago\b|same week/, 'last year', 'It holds one week in March and a plan for it. On your own data Zoe compares with any period your system keeps.', ['Which stores are behind plan?', 'What were total sales this week?']],
-    [/\b(january|february|april|june|july|august|september|october|november|december|spring|summer|autumn|winter|christmas|easter|20[12]\d)\b/, 'other months', 'It holds one week in March, and pieces sold for four weeks. On your own data Zoe goes back as far as your system does.', ['What were total sales this week?', 'What sold this month?']],
-    [/forecast|predict|next (week|month|season|year|quarter)|tomorrow|will we (sell|make|hit)|\bfuture\b/, 'forecast', 'It looks back at one week. What it can say about the days ahead is how long the stock will last.', ['What runs out first?', 'What should I move today?']],
-    [/\bstaff\w*|employee|sales ?(person|people|man|woman)|\bteam member|\bwho sold|\bwho sells|shift|rota\b/, 'sales by person', 'Only refunds are recorded by cashier here.', ['Anything odd in the refunds?', 'Which stores are ahead of plan?']],
-    [/customers?\b|footfall|visitors?|traffic|basket|average (ticket|order|sale)|conversion|transactions?|loyalty/, 'customers or baskets', 'It counts pieces and money, not visits.', ['What were total sales this week?', 'What sold best this week?']],
-    [/\bcolou?rs?\b|\bbrands?\b|supplier|\bcategor|\bcity\b|\bcountry\b|region|\bonline\b|e-?commerce|website/, 'brand, colour or region', 'It has twelve numbered stores and sixteen products. On your own data Zoe cuts the figures by whatever your system records.', ['What sold best this week?', 'Which stores are behind plan?']],
-    [/shrink|stock ?count|stocktake|inventory count/, 'stock counts', 'The nearest thing here is the list of refunds without a receipt.', ['Anything odd in the refunds?', 'What is off this morning?']],
-    [/weather|\brain|competitor|market share|\brent\b|\bwages?\b|\btax\b|\bvat\b/, 'that', 'It holds sales, stock, prices, a plan, one promotion and the refunds.', ['What is off this morning?', 'What should I move today?']]]
+    [/last (year|season|month|quarter)|year on year|\byoy\b|previous (year|season|month)|vs last|\bago\b|same week/, 'Last year is', 'It holds one week in March and a plan for it. On your own data Zoe compares with any period your system keeps.', ['Which stores are behind plan?', 'What were total sales this week?']],
+    [/\b(january|february|april|june|july|august|september|october|november|december|spring|summer|autumn|winter|christmas|easter|20[12]\d)\b/, 'Other months are', 'It holds one week in March, and pieces sold for four weeks. On your own data Zoe goes back as far as your system does.', ['What were total sales this week?', 'What sold this month?']],
+    [/forecast|predict|next (week|month|season|year|quarter)|tomorrow|will we (sell|make|hit)|\bfuture\b/, 'A forecast is', 'It looks back at one week. What it can say about the days ahead is how long the stock will last.', ['What runs out first?', 'What should I move today?']],
+    [/\bstaff\w*|employee|sales ?(person|people|man|woman)|\bteam member|\bwho sold|\bwho sells|shift|rota\b/, 'Sales by person are', 'Only refunds are recorded by cashier here.', ['Anything odd in the refunds?', 'Which stores are ahead of plan?']],
+    [/customers?\b|footfall|visitors?|traffic|basket|average (ticket|order|sale)|conversion|transactions?|loyalty/, 'Customers and baskets are', 'It counts pieces and money, not visits.', ['What were total sales this week?', 'What sold best this week?']],
+    [/\bcolou?rs?\b|\bbrands?\b|supplier|\bcategor|\bcity\b|\bcountry\b|region|\bonline\b|e-?commerce|website/, 'Brand, colour and region are', 'It has twelve numbered stores and sixteen products. On your own data Zoe cuts the figures by whatever your system records.', ['What sold best this week?', 'Which stores are behind plan?']],
+    [/shrink|stock ?count|stocktake|inventory count/, 'Stock counts are', 'The nearest thing here is the list of refunds without a receipt.', ['Anything odd in the refunds?', 'What is off this morning?']],
+    [/weather|\brain|competitor|market share|\brent\b|\bwages?\b|\btax\b|\bvat\b/, 'That is', 'It holds sales, stock, prices, a plan, one promotion and the refunds.', ['What is off this morning?', 'What should I move today?']]]
 
   const LABEL = { refunds: 'refunds this week', promo: 'the knitwear promotion', moves: 'transfers', through: 'sell-through this season', out: 'weeks of stock left', slow: 'slow stock', margin: 'margin this week', stock: 'stock on hand', best: 'best sellers', worst: 'slowest sellers', sales: 'sales this week', plan: 'sales against plan', sizes: 'sales by size', price: 'prices', product: 'one product, all stores', report: 'a sales report', cut: 'whether to discount', brief: 'what needs attention' }
   const SKIP = new Set(('a an the this that these those it its is are was were be been do does did have has had i we you me my our your us and or of in on at to for from by with about how what which who where when why can could should would will may please tell show give list find much many more any all some there here than then not no yes ok thanks hi hello hey zoe right now today week weekly day days store stores shop shops chain total overall whole number numbers figure figures per each every one if so just only also get got make made need want know see look at up down out off good bad go going like vs versus against between compare '
@@ -224,8 +225,8 @@
           const o = all.slice().sort((a, b) => gap(a) - gap(b)), ahead = o.filter(x => Math.round(gap(x) * 100) > 0).reverse(), behind = o.filter(x => Math.round(gap(x) * 100) < 0), flat = o.filter(x => Math.round(gap(x) * 100) === 0)
           const named = a => list(a.map(x => `Store ${x} ${sign(gap(x))}`))
           const base = { rec: { head: 'Sales against plan', bars: all.map(x => ({ l: `Store ${x}`, f: took(x) / 22000, m: plan(x) / 22000, v: sign(gap(x)), hot: gap(x) < -0.1 })), rows: [], total: [`Took ${big(T.took)}`, `Plan ${big(T.plan)}`], act: 'sales_by_store.xlsx' }, file: 'sales_by_store.xlsx', sheets: storeSheets, how: 'What each store took in seven days, divided by its plan for the week.' }
-          if (side === 'ahead') return { ...base, say: rank ? `Store ${ahead[0]} had the best week. <em>${sign(gap(ahead[0]))} on plan.</em>` : `${cap(word(ahead.length))} stores are ahead of plan. <em>Store ${ahead[0]} leads, ${sign(gap(ahead[0]))}.</em>`, note: `${rank ? `Store ${all.slice().sort((a, b) => took(b) - took(a))[0]} took the most money, ${eur(Math.max(...all.map(took)))}. Ahead of plan: ` : ''}${named(ahead)}.${flat.length ? ` Store ${flat[0]} is level.` : ''} The other ${word(behind.length)} are behind.`, next: [`How is Store ${ahead[0]} doing?`, 'Which stores are behind plan?'] }
-          if (side === 'behind') return { ...base, say: rank ? `Store ${behind[0]} had the worst week. <em>${sign(gap(behind[0]))} on plan.</em>` : `${cap(word(behind.length))} stores are behind plan. <em>Only Store ${behind[0]} by much.</em>`, note: `${rank ? 'Behind plan: ' : ''}${named(behind)}. The chain took ${eur(T.took)} against ${eur(T.plan)}, and ${eur(plan(behind[0]) - took(behind[0]))} of the shortfall is Store ${behind[0]}.`, next: [`Why is Store ${behind[0]} behind plan?`, 'Which stores are ahead of plan?'] }
+          if (side === 'ahead') return { ...base, say: rank ? `Store ${ahead[0]} had the best week. <em>${said(gap(ahead[0]))} of plan.</em>` : `${cap(word(ahead.length))} stores are ahead of plan. <em>Store ${ahead[0]} leads by ${pct(gap(ahead[0]))}.</em>`, note: `${rank ? `Store ${all.slice().sort((a, b) => took(b) - took(a))[0]} took the most money, ${eur(Math.max(...all.map(took)))}. Ahead of plan: ` : ''}${named(ahead)}.${flat.length ? ` Store ${flat[0]} is level.` : ''} The other ${word(behind.length)} are behind.`, next: [`How is Store ${ahead[0]} doing?`, 'Which stores are behind plan?'] }
+          if (side === 'behind') return { ...base, say: rank ? `Store ${behind[0]} had the worst week. <em>${said(gap(behind[0]))} plan.</em>` : `${cap(word(behind.length))} stores are behind plan. <em>Only Store ${behind[0]} by much.</em>`, note: `${rank ? 'Behind plan: ' : ''}${named(behind)}. The chain took ${eur(T.took)} against ${eur(T.plan)}, and ${eur(plan(behind[0]) - took(behind[0]))} of the shortfall is Store ${behind[0]}.`, next: [`Why is Store ${behind[0]} behind plan?`, 'Which stores are ahead of plan?'] }
           return { ...base, say: `Store ${o[0]} is ${pct(-gap(o[0]))} behind plan. <em>The rest are close to it.</em>`,
             note: `The chain took ${eur(T.took)} against a plan of ${eur(T.plan)}, ${sign(T.took / T.plan - 1)}. ${eur(plan(o[0]) - took(o[0]))} of the shortfall is Store ${o[0]}. Store ${o[11]} is the furthest ahead, ${sign(gap(o[11]))}.`,
             next: [`Why is Store ${o[0]} behind plan?`, 'Which stores are ahead of plan?'] }
@@ -249,17 +250,17 @@
       },
 
       compare({ s, two, stores }) {
-        const row = (l, f) => [l, `Store ${s}: ${f(s)}`, f(two)], best = x => D.products.slice().sort((a, b) => money(b, x) - money(a, x))[0]
+        const row = (l, f) => [l, '', `${f(s)} / ${f(two)}`], best = x => D.products.slice().sort((a, b) => money(b, x) - money(a, x))[0]
         const [hi, lo] = gap(s) >= gap(two) ? [s, two] : [two, s], m = x => storeEarned(x) / storeMoney(x), same = sign(gap(hi)) === sign(gap(lo))
-        return { warn: stores.length > 2 ? 'I compare two at a time.' : '', say: same ? `Level against plan, ${sign(gap(hi))} each. <em>Store ${took(s) > took(two) ? s : two} is the bigger one.</em>` : `Store ${hi} did better against plan. <em>${sign(gap(hi))} to ${sign(gap(lo))}.</em>`,
-          note: `Store ${s} took ${eur(took(s))}, Store ${two} took ${eur(took(two))}. They keep ${pct(m(s))} and ${pct(m(two))} margin. Best seller: ${one(best(s))} in Store ${s}, ${one(best(two))} in Store ${two}.`,
-          rec: { head: `Store ${s} and store ${two}`, rows: [row('Took', x => eur(took(x))), row('Against plan', x => sign(gap(x))), row('Margin', x => pct(m(x))), row('Pieces sold', x => n0(sum(D.products.map(p => units(p, x))))), row('Pieces in stock', x => n0(sum(D.products.map(p => held(p, x)))))], total: ['Right column', `Store ${two}`], act: 'sales_by_store.xlsx' },
+        return { warn: stores.length > 2 ? 'I compare two at a time.' : '', say: same ? `Level against plan, ${sign(gap(hi))} each. <em>Store ${took(s) > took(two) ? s : two} is the bigger one.</em>` : `Store ${hi} did better against plan. <em>${said(gap(hi))[0].toUpperCase() + said(gap(hi)).slice(1)}. Store ${lo} is ${said(gap(lo))}.</em>`,
+          note: `Store ${s} took ${eur(took(s))}, Store ${two} took ${eur(took(two))}. They keep ${pct(m(s))} and ${pct(m(two))} margin. ${best(s) === best(two) ? `${many(best(s))} sell best in both.` : `Best seller: ${one(best(s))} in Store ${s}, ${one(best(two))} in Store ${two}.`}`,
+          rec: { head: `Store ${s} / store ${two}`, rows: [row('Took', x => eur(took(x))), row('Against plan', x => sign(gap(x))), row('Margin', x => pct(m(x))), row('Pieces sold', x => n0(sum(D.products.map(p => units(p, x))))), row('Pieces in stock', x => n0(sum(D.products.map(p => held(p, x)))))], total: ['Week 11', `Store ${s} / Store ${two}`], act: 'sales_by_store.xlsx' },
           file: 'sales_by_store.xlsx', sheets: () => [...storeSheets(), marginSheets()[1]], how: 'The same five lines for both stores, from the sheets “Sales by store” and “Margin by store”.', next: [`How is Store ${lo} doing?`, `What should Store ${lo} receive?`] }
       },
 
       promo({ s, only1 } = {}) {
         const { c, p, before, after, deep, mild, lift, cost, kept0, kept30, kept20 } = promo
-        return { warn: only1 ? 'There is one promotion in this sample.' : s === c ? `Store ${c} is the one that works: −20% sold ${pct(mild - 1)} more jumpers.` : '', say: `Knitwear at −30% earns ${eur(kept0 - kept30)} less a week. <em>−20% would break even.</em>`,
+        return { warn: only1 ? 'There is one promotion in this sample.' : s === c ? `Store ${c} is the one that works: −20% sold ${pct(mild - 1)} more jumpers.` : '', say: `Knitwear at −30% earns ${eur(kept0 - kept30)} less a week. <em>20% would break even.</em>`,
           note: `Eleven stores sold ${before} jumpers a week at full price and kept ${eur(kept0)}. At −30% they sold ${after} and kept ${eur(kept30)}. Store ${c} went to −20% and sold ${pct(mild - 1)} more; at that rate the eleven would keep about ${eur(Math.round(kept20 / 100) * 100)}. Cut to 20% if the stock has to go. Stop if it does not.`,
           rec: { head: 'Promo check · knitwear', bars: [{ l: 'Full price', f: kept0 / 10400, v: eur(kept0) }, { l: 'At −30%', f: kept30 / 10400, v: eur(kept30), hot: 1 }, { l: 'At −20%', f: kept20 / 10400, v: '~' + eur(Math.round(kept20 / 100) * 100) }],
             rows: [['Extra sales, −30% over −20%', '', sign(lift)], ['Margin those ten points cost', '11 stores, one week', eur(cost), 1]], total: ['Margin kept, a week', 'Suggested −20%'], act: 'promo_change.xlsx' },
@@ -503,7 +504,7 @@
       },
       lack({ lack }) {
         const [, what, note, next] = lack
-        return { say: `${what === 'that' ? 'That is not in this sample.' : `This sample has no ${what}.`} <em>So no guessing.</em>`, note, rec: holds, ...whole, next }
+        return { say: `${what} not in this sample. <em>So no guessing.</em>`, note, rec: holds, ...whole, next }
       },
       none({ far, tongue }) {
         return { say: tongue ? 'This page reads English only. <em>Zoe answers in your language.</em>' : far ? 'There is no such store here. <em>The sample has twelve.</em>' : 'I did not get that. <em>And I will not guess.</em>',

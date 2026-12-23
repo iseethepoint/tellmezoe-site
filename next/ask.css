@@ -211,6 +211,12 @@
   max-width: 100%;
   justify-self: center;
 }
+.z-ask .a-ask {
+  --pw: min(470 * var(--u), 58vh - 44px);
+}
+.z-ask .a-paper {
+  bottom: calc(18 * var(--u) + 58px);
+}
 .a-feed {
   display: flex;
   align-items: flex-end;
@@ -331,7 +337,7 @@
   .a-talk {
     display: contents;
   }
-  .a-paper {
+  .a-ask .a-paper {
     position: relative;
     bottom: auto;
     order: 1;
