@@ -4,7 +4,7 @@ Fashion sells in sizes and colours, against a season that ends on a date. Zoe re
 
 ## Why fashion is hard to run by hand
 
-One style is a dozen sizes and several colours, and every store sells them differently. A chain of 40 stores with 18,000 products has 720,000 lines to watch, and each of them changes every day.
+One style is a dozen sizes and several colours, and every store sells them differently. A chain of 40 stores with 18,000 product sizes has 720,000 lines to watch, and each of them changes every day.
 
 The season ends on a date. Whatever is still on the rail after it sells at a markdown, so the decisions that protect margin have to be made every week: move a size to the store that still sells it at full price, cut a discount that is not working, reorder what is running out.
 

@@ -1,6 +1,7 @@
 .a-ask {
   --edge: rgba(241, 236, 225, 0.24);
   --dim: rgba(241, 236, 225, 0.78);
+  --pw: min(470 * var(--u), 58vh);
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: calc(80 * var(--u));
@@ -108,7 +109,7 @@
   transform: none;
 }
 .a-say {
-  min-height: calc(348 * var(--u));
+  min-height: calc(272 * var(--u));
   margin-top: calc(26 * var(--u));
   padding-top: calc(22 * var(--u));
   border-top: 1px solid var(--edge);
@@ -204,15 +205,16 @@
   transition: border-color 0.3s;
 }
 .a-paper {
-  position: relative;
-  width: calc(470 * var(--u));
+  position: sticky;
+  bottom: calc(18 * var(--u));
+  width: calc(var(--pw));
   max-width: 100%;
   justify-self: center;
 }
 .a-feed {
   display: flex;
   align-items: flex-end;
-  min-height: calc(640 * var(--u));
+  min-height: calc(var(--pw) * 1.36);
   clip-path: inset(-120vh -40vw 0 -40vw);
 }
 .a-roll {
@@ -330,12 +332,17 @@
     display: contents;
   }
   .a-paper {
+    position: relative;
+    bottom: auto;
     order: 1;
     align-self: center;
     margin-top: calc(34 * var(--u));
   }
-  .a-fine {
+  .a-row {
     order: 2;
+  }
+  .a-fine {
+    order: 3;
     margin-top: calc(40 * var(--u));
   }
   .a-form input {

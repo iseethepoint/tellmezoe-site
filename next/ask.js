@@ -45,8 +45,8 @@
       })
       cut(say)
     }
-    const print = a => {
-      if (!seen) {
+    const print = (a, quiet) => {
+      if (quiet && !seen) {
         wait = a
         return
       }
@@ -83,7 +83,8 @@
         next.append(b)
       })
       root.querySelectorAll('.a-try button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === q))
-      print(a)
+      wait = null
+      print(a, quiet)
       if (!quiet) tell('ask', a.kind)
     }).catch(() => {
       say.textContent = 'The sample did not load.'
@@ -122,6 +123,6 @@
       const a = wait
       wait = null
       print(a)
-    }, { rootMargin: '0px 0px -8% 0px' }).observe(slot)
+    }, { rootMargin: '0px 0px -8% 0px' }).observe($('.a-paper'))
   })
 })()

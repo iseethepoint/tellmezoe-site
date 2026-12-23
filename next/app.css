@@ -13,7 +13,7 @@
 @font-face {
   font-family: Bodoni;
   font-style: italic;
-  font-weight: 400 900;
+  font-weight: 400;
   font-display: swap;
   src: url(/next/f/BodoniModa-Italic.ttf) format('truetype');
 }
@@ -124,11 +124,40 @@ video {
   line-height: 1;
   letter-spacing: -0.07em;
   font-variant-numeric: tabular-nums;
-  clip-path: inset(0);
-  transition: clip-path 1.1s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+  animation: n-lift 1.1s cubic-bezier(0.76, 0, 0.24, 1) 1.1s both;
+}
+.n-quick {
+  --wait: 0.15s;
+}
+.n-quick #n-load {
+  display: none;
+}
+@keyframes n-lift {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
 }
 #n-load b {
+  display: flex;
   font-weight: 500;
+}
+#n-load b > span {
+  height: 1em;
+  overflow: hidden;
+}
+#n-load b > span > span {
+  display: block;
+  animation: n-tick 1s steps(3) both;
+}
+@keyframes n-tick {
+  to {
+    transform: translateY(-75%);
+  }
 }
 #n-load b i {
   font-style: normal;
@@ -143,10 +172,6 @@ video {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(235, 229, 214, 0.7);
-}
-#n-load.is-out {
-  clip-path: inset(0 0 100% 0);
-  pointer-events: none;
 }
 
 #n-top {
@@ -479,7 +504,7 @@ video {
   display: inline-block;
   transform: translateY(125%) rotate(9deg);
   transform-origin: 0 100%;
-  animation: n-up 1.3s var(--ease) calc(var(--wait, 1.7s) + var(--c) * 24ms) forwards;
+  animation: n-up 1.3s var(--ease) calc(var(--wait, 1.4s) + var(--c) * 24ms) forwards;
 }
 @keyframes n-up {
   to { transform: none; }
@@ -767,7 +792,8 @@ video {
   -webkit-tap-highlight-color: transparent;
 }
 .n-slot:focus-visible {
-  outline: 0;
+  outline: 2px solid var(--red);
+  outline-offset: calc(8 * var(--u));
 }
 .n-slot > span {
   position: absolute;
@@ -812,11 +838,14 @@ video {
   display: flex;
   align-items: center;
   min-height: 100vh;
-  padding: calc(104 * var(--u)) var(--m) calc(50 * var(--u));
+  padding: min(104 * var(--u), 12vh) var(--m) calc(50 * var(--u));
   background: var(--ink);
 }
 #n-ask .a-ask {
   width: 100%;
+}
+.z-ask .n-read__k {
+  transform: translateY(-56px);
 }
 .n-sent button {
   background: none;
@@ -918,6 +947,30 @@ video {
   font-weight: 300;
   letter-spacing: -0.012em;
   color: rgba(235, 229, 214, 0.86);
+}
+.n-log button:disabled {
+  text-decoration: none;
+  cursor: default;
+}
+.n-log li:not(.is-sent) i,
+.n-log .is-sent .n-yes {
+  display: none;
+}
+.n-yes {
+  padding: calc(9 * var(--u)) calc(18 * var(--u));
+  border: 1px solid var(--bone);
+  border-radius: calc(40 * var(--u));
+  background: none;
+  font: inherit;
+  font-size: max(13px, calc(15 * var(--u)));
+  letter-spacing: -0.01em;
+  color: var(--bone);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.n-yes:hover {
+  background: var(--bone);
+  color: var(--ink);
 }
 .n-log i {
   padding: calc(4 * var(--u)) calc(10 * var(--u));
@@ -1200,7 +1253,7 @@ video {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 40% 55%, rgba(17, 18, 13, 0.2), rgba(17, 18, 13, 0.78));
+  background: linear-gradient(90deg, rgba(12, 12, 11, 0.8), rgba(12, 12, 11, 0.66) 46%, rgba(12, 12, 11, 0.5) 62%, rgba(12, 12, 11, 0.06) 80%, rgba(12, 12, 11, 0.24));
 }
 .n-door {
   position: absolute;
@@ -1970,9 +2023,16 @@ main .n-light em,
   .n-door {
     font-size: calc(92 * var(--u));
   }
+  .z-ask .n-read__copy {
+    bottom: calc(70 * var(--u) + 56px);
+  }
   .n-open__in {
-    top: 22%;
+    top: auto;
+    bottom: calc(96 * var(--u));
     transform: none;
+  }
+  .n-open__pin::after {
+    background: linear-gradient(0deg, rgba(12, 12, 11, 0.86) 18%, rgba(12, 12, 11, 0.6) 42%, rgba(12, 12, 11, 0.06) 64%, rgba(12, 12, 11, 0.3));
   }
   .n-open__in h2 {
     font-size: calc(66 * var(--u));
@@ -1983,9 +2043,9 @@ main .n-light em,
     font-size: calc(15 * var(--u));
   }
   .n-sold {
-    right: calc(40 * var(--u));
-    top: 56%;
-    width: calc(150 * var(--u));
+    right: calc(36 * var(--u));
+    top: 19%;
+    width: calc(158 * var(--u));
   }
   #n-faq h2 {
     margin-bottom: calc(40 * var(--u));
@@ -2026,6 +2086,12 @@ main .n-light em,
 @media (prefers-reduced-motion: reduce) {
   #n-grain {
     animation: none;
+  }
+  #n-load {
+    display: none;
+  }
+  #n-ledger {
+    margin-top: 0;
   }
   .n-h > span > span,
   .n-hero__h .c {
@@ -2288,9 +2354,6 @@ main .n-light em,
 
 #n-open .n-grade {
   filter: saturate(0.8) contrast(1.06) brightness(0.7);
-}
-.n-open__pin::after {
-  background: linear-gradient(90deg, rgba(12, 12, 11, 0.62), rgba(12, 12, 11, 0.16) 60%, rgba(12, 12, 11, 0.3));
 }
 
 .n-clock u {

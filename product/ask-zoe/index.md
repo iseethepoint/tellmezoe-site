@@ -31,7 +31,7 @@ You can see the data behind the answer.
 
 ### Follow-up questions
 
-Ask why, ask by store, ask for last year.
+Ask why, ask by store, ask for one size.
 
 ## Fair questions, straight answers.
 

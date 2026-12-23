@@ -86,7 +86,7 @@
     const c = $('#n-grid'), sec = $('#n-read'), nb = $('#n-bad'), nf = $('#n-fix')
     if (!c) return () => {}
     const x = c.getContext('2d')
-    const fmt = n => n.toLocaleString('en-US')
+    const STUCK = 194, FIXED = 74
     let cols = 0, rows = 0, cell = 0, st = 0, ox = 0, oy = 0, d = 1, bad = [], cum = [], moves = [], mark = [], last = -1
     const size = () => {
       d = Math.min(2, devicePixelRatio || 1)
@@ -165,7 +165,7 @@
       const scan = clamp((p - 0.03) / 0.37), k = clamp((p - 0.5) / 0.4)
       const sweep = scan * (cols + 1), seen = Math.min(cols, Math.floor(sweep))
       sec.classList.toggle('is-b', p > 0.47)
-      nb.textContent = fmt(seen ? cum[seen - 1] : 0)
+      nb.textContent = Math.round((seen ? cum[seen - 1] : 0) / cum[cols - 1] * STUCK)
       mark.fill(0)
       let fixed = 0
       moves.forEach(m => {
@@ -175,7 +175,7 @@
         mark[m.i * rows + m.j] = 1
         mark[m.to * rows + m.j] = 2
       })
-      nf.textContent = fmt(fixed)
+      nf.textContent = Math.round(fixed / moves.length * FIXED)
       x.globalAlpha = 1
       x.clearRect(0, 0, c.width, c.height)
       for (let i = 0; i < cols; i++) {
@@ -200,7 +200,7 @@
   }
 
   function approve() {
-    const chips = $$('.n-sent button'), hint = $('#n-hint')
+    const chips = $$('.n-sent button'), log = $$('.n-log li'), hint = $('#n-hint')
     if (matchMedia('(pointer: coarse)').matches) hint.textContent = hint.textContent.replace('press and hold', 'tap')
     const items = $$('[data-approve]').map((el, i) => ({ el, i, v: 0, down: false, ok: false, touch: false }))
     if (!items.length) return () => {}
@@ -224,6 +224,9 @@
         chips[s.i].classList.add('is-on')
         chips[s.i].disabled = false
       }
+      log[s.i].classList.add('is-sent')
+      $('time', log[s.i]).textContent = $('#n-time').textContent
+      $('b button', log[s.i]).disabled = false
       hint.textContent = `${done} of ${items.length} approved · ` + (done === items.length ? 'the files are ready, take one' : `${items.length - done} to go`)
     }
     items.forEach(s => {
@@ -238,6 +241,10 @@
         if (e.detail === 0 || s.touch || !s.el.__slot) finish(s)
       })
     })
+    $$('.n-yes').forEach((b, i) => b.addEventListener('click', () => {
+      finish(items[i])
+      $('b button', log[i]).focus({ preventScroll: true })
+    }))
     return () => {
       const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000)
       last = now
@@ -591,24 +598,6 @@
     })
   }
 
-  function intro() {
-    const box = $('#n-load'), m = $('#n-load-m')
-    if (!box) return
-    if (still) return box.remove()
-    if (document.referrer.startsWith(location.origin + '/')) {
-      document.documentElement.style.setProperty('--wait', '0.15s')
-      return box.remove()
-    }
-    let v = 55
-    const id = setInterval(() => {
-      m.textContent = ++v
-      if (v < 58) return
-      clearInterval(id)
-      setTimeout(() => box.classList.add('is-out'), 260)
-      setTimeout(() => box.remove(), 1700)
-    }, 330)
-  }
-
   function ahead() {
     const el = $('#n-next'), d = new Date(), six = new Date(d)
     six.setHours(6, 0, 0, 0)
@@ -634,7 +623,6 @@
 
   function init() {
     smooth()
-    intro()
     films()
     const drift = live()
     desks()

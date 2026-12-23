@@ -451,6 +451,7 @@ class Tag {
   update(dt, now, v) {
     const { st, pose, root } = this
     const k = v.still ? 0 : 1
+    if (v.still) Object.assign(st, { tz: 0, vz: 0, tx: 0, vx: 0, yaw: pose.yaw, vyaw: 0, bend: 0, vbend: 0 })
     const wind = v.wind * (v.near(root.position) ? 1 : 0.2)
     st.vz += (wind * 1.5 - st.tz * 14 * dt - st.vz * 1.9 * dt) * k
     st.tz = clamp(st.tz + st.vz * dt * 6, -0.5, 0.5)
@@ -490,7 +491,7 @@ class Tag {
   }
 }
 
-const PX = 1.42, PY = 1.86, MAX = 5400
+const PX = 1.42, PY = 1.86, MAX = 5400, STUCK = 194, FIXED = 74
 const smooth = t => t * t * (3 - 2 * t)
 const back = t => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2)
 
@@ -685,7 +686,7 @@ transformed.xy = vec2(cos(ang) * transformed.x - sin(ang) * py, sin(ang) * trans
       this.beam.material.opacity = Math.min(1, Math.sin(Math.PI * scanP) * 3)
     }
     this.fixed = fixed
-    const nb = (seen ? this.cum[seen - 1] : 0).toLocaleString('en-US'), nf = fixed.toLocaleString('en-US')
+    const nb = String(Math.round((seen ? this.cum[seen - 1] : 0) / this.cum[cols - 1] * STUCK)), nf = String(Math.round(fixed / this.moves * FIXED))
     if (this.nb && this.nb.textContent !== nb) this.nb.textContent = nb
     if (this.nf && this.nf.textContent !== nf) this.nf.textContent = nf
   }
@@ -848,16 +849,8 @@ async function start() {
 
   const art = (id, c) => ({ id, c })
   const blank = art('blank', blankSheet)
-  const move = art('move', ART.decision({ a: 'TODAY', b: '06:00', l1: 'Move 14', l2: '→ Store 4', rows: [['Linen shirt · size M'], ['Sell-through', '31% → 68%'], ['Margin, forecast', '+€420']], code: 'ZOE 0600 0412' }))
-  const sold = art('sold', ART.decision({ a: 'TODAY', b: '18:30', l1: '9 of 14', l2: 'sold.', rows: [['Linen shirt · size M'], ['Store 4 · day one'], ['At full price', '9 / 9']], code: 'ZOE 1830 0412' }))
-
-  const morning = [
-    { a: 'TRANSFER', b: '06:00', l1: 'Move 14', l2: '→ Store 4', rows: [['Linen shirt · size M'], ['Sell-through', '31% → 68%'], ['Margin, forecast', '+€420']], code: 'ZOE 0600 0412' },
-    { a: 'TRANSFER', b: '06:03', l1: 'Move 12', l2: '→ Store 11', rows: [['Leather sneaker · 41–42'], ['Store 11', 'sold out'], ['Store 5', '6 weeks of stock']], code: 'ZOE 0603 0412' },
-    { a: 'TRANSFER', b: '06:05', l1: 'Move 46', l2: '→ Store 7', rows: [['Straight jeans · 28–30'], ['Store 7', 'sold out'], ['Margin, forecast', '+€1,932']], code: 'ZOE 0605 0412' },
-    { a: 'PROMO', b: '06:09', l1: 'Discount', l2: '30% → 20%', size: 150, rows: [['Eau de parfum · 50 ml'], ['Extra sales at −30%', '+2%'], ['Verdict', '20% sells the same']], code: 'ZOE 0609 0412' },
-    { a: 'TRANSFER', b: '06:14', l1: 'Move 1', l2: '→ Store 6', rows: [['Cream sofa · three-seat'], ['Here', '11 weeks, no sale'], ['Store 6', 'sold its last one']], code: 'ZOE 0614 0412' }
-  ].map((d, i) => art('morning' + i, ART.decision(d)))
+  const morning = JSON.parse(heroEl.dataset.morning).map((d, i) => art('morning' + i, ART.decision(d)))
+  const sold = soldEl && art('sold', ART.decision(JSON.parse(soldEl.dataset.sold)))
   const film = document.querySelector('.n-hero__film video'), SHOT = 3.5, SPIN = 1150
   let shot = 0, front = 0, spin = 0
 
@@ -938,7 +931,7 @@ async function start() {
           hero.pose.y = 0.6 * s + off
           hero.pose.fast = true
           hero.pose.cord = lerp(Math.max(0.05, rail - hero.pose.y - KNOT * s), 0.15 * s, ramp(1 - zoom, 0.02, 0.16))
-          hero.print(move, 1)
+          hero.print(morning[0], 1)
           hero.root.visible = true
         }
       }
@@ -961,7 +954,7 @@ async function start() {
       hero.pose.y = lerp(tall ? 0.34 : 0.3, 0, ramp(t, 0, 0.3)) * halfH + 0.6 * s + (wall ? 0 : ramp(t, 0.9, 1) * 6 * halfH)
       hero.pose.cord = Math.max(0.05, rail - hero.pose.y - KNOT * s)
       const p = ramp(t, 0.3, 0.62)
-      if (p > 0) hero.print(move, p)
+      if (p > 0) hero.print(morning[0], p)
       else hero.print(front < 0 ? blank : morning[front], 1)
       hero.root.visible = true
       pinned = true
@@ -999,7 +992,7 @@ async function start() {
       o.t.pose.x = wx(r.left + r.width / 2)
       o.t.pose.y = wy(r.top) - 0.15 * s
       o.t.pose.cord = wl(o.cord * vw / (vw < 768 ? 375 : 1440))
-      const seen = ramp((vh * 0.94 - r.top - (n % 3) * vh * 0.05) / (vh * 0.5), 0, 1), face = ramp(seen, 0, 0.7)
+      const seen = ramp((vh * 0.98 - r.top - (n % 3) * vh * 0.04) / (vh * 0.3), 0, 1), face = ramp(seen, 0, 0.7)
       o.t.pose.yaw = lerp(n % 2 ? 1.2 : -1.2, o.on ? (o.hover ? 0 : o.d.yaw || 0) : 0.62, face)
       o.t.pose.dim = o.on ? 1 : 0.2
       o.t.pose.fast = true

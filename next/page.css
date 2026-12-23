@@ -13,7 +13,7 @@
 @font-face {
   font-family: Bodoni;
   font-style: italic;
-  font-weight: 400 900;
+  font-weight: 400;
   font-display: swap;
   src: url(/next/f/BodoniModa-Italic.ttf) format('truetype');
 }
@@ -243,6 +243,21 @@ em {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.p-tag {
+  --w: calc(410 * var(--u));
+  position: absolute;
+  left: calc(var(--x) - var(--w) / 2);
+  top: 0;
+  z-index: 1;
+  width: var(--w);
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 0;
+}
+.p-tag.is-up {
+  --w: calc(330 * var(--u));
+  top: calc(-90 * var(--u));
 }
 .p-hero.is-photo .p-wrap {
   min-height: max(calc(100svh - var(--bar)), calc(700 * var(--u)));
@@ -665,7 +680,9 @@ a.p-row::after {
   padding: calc(4 * var(--u)) 0;
 }
 .p-foot__word {
-  margin: calc(60 * var(--u)) 0 calc(30 * var(--u)) calc(-24 * var(--u));
+  height: 0.3em;
+  overflow: hidden;
+  margin: calc(60 * var(--u)) 0 0 calc(-24 * var(--u));
   font-size: calc(926 * var(--u));
   line-height: 0.72;
   letter-spacing: -0.09em;
@@ -839,7 +856,23 @@ a.p-row::after {
     color: var(--red);
   }
 }
+@keyframes p-drop {
+  from {
+    translate: 0 -100%;
+  }
+}
+@keyframes p-sway {
+  from {
+    rotate: 1.3deg;
+  }
+  to {
+    rotate: -1.3deg;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .p-tag {
+    animation: p-drop 1.3s cubic-bezier(0.2, 1.1, 0.3, 1) 0.15s backwards, p-sway 3.8s ease-in-out infinite alternate;
+  }
   .p-hero h1,
   .p-hero .p-lead,
   .p-hero .p-hero__row {
@@ -904,6 +937,15 @@ a.p-row::after {
   }
   .p-rows.is-shown .p-row > span {
     grid-column: 2;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .p-tag {
+    --w: calc(300 * var(--u));
+  }
+  .p-tag.is-up {
+    --w: calc(250 * var(--u));
+    top: calc(-68 * var(--u));
   }
 }
 @media (max-width: 767.98px) {
@@ -980,6 +1022,14 @@ a.p-row::after {
   .p-hero.is-photo .p-wrap,
   .p-hero.is-split .p-wrap {
     min-height: calc(100svh - var(--bar));
+  }
+  .p-hero .p-tag {
+    --w: calc(158 * var(--u));
+    left: calc(87% - var(--w) / 2);
+    top: 0;
+  }
+  .p-hero:not(.is-photo, .is-split) .p-tag {
+    display: none;
   }
   .p-hero h1,
   .p-hero.is-split h1 {
@@ -1216,7 +1266,7 @@ a.p-row::after {
     font-size: calc(32 * var(--u));
   }
   .p-foot__word {
-    margin: calc(34 * var(--u)) 0 calc(18 * var(--u)) calc(-6 * var(--u));
+    margin: calc(34 * var(--u)) 0 0 calc(-6 * var(--u));
     font-size: calc(236 * var(--u));
   }
   .p-article {

@@ -23,7 +23,7 @@ For general questions that do not depend on your chain’s data. A chatbot that 
 
 ## When an AI employee is the right tool
 
-When the data is there and nobody has time to read it. A chain of 40 stores with 18,000 products has 720,000 lines that change every day. Reading them all, every night, and turning what is found into a file a person can approve is work for software.
+When the data is there and nobody has time to read it. A chain of 40 stores with 18,000 product sizes has 720,000 lines that change every day. Reading them all, every night, and turning what is found into a file a person can approve is work for software.
 
 Zoe does not replace the dashboard or the people. It takes over the reading and the preparation.
 
