@@ -24,9 +24,7 @@ Every finding ends with a suggested action. Zoe suggests. People decide.
 
 Zoe stays silent when there is nothing to say, and repeats a finding only if something has changed. If money is leaking or the data has broken, it writes at once instead of waiting for the schedule.
 
-## What is off, before you ask.
-
-What is off this morning, and what to do about it. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Suspicious transactions
 

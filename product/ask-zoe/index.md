@@ -19,9 +19,7 @@ Zoe works in the chats your team already uses, so there is no new program to lea
 
 Access follows your structure: each group sees money only for its own stores and brands.
 
-## Ask anything. Get the number.
-
-Any question about the business, answered with the numbers. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Plain words
 

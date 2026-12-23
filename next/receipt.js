@@ -63,6 +63,13 @@
     rows.push({ t: 'gap', n: 5 })
     pair(norm(j.head), 'SAMPLE', {})
     rows.push({ t: 'rule', ch: '-' })
+    if (j.bars) {
+      const left = Math.min(cols - 14, Math.max(...j.bars.map(b => norm(b.l).length)) + 1), right = Math.max(...j.bars.map(b => norm(b.v).length)) + 1
+      rows.push({ t: 'gap', n: 2 })
+      j.bars.forEach(b => rows.push({ t: 'graph', l: norm(b.l).slice(0, left - 1), r: norm(b.v), from: left * 6, wide: (cols - left - right) * 6, f: Math.min(1, b.f), m: b.m, red: !!b.hot }))
+      rows.push({ t: 'gap', n: 4 })
+      if (j.rows.length) rows.push({ t: 'rule', ch: '-' })
+    }
     j.rows.forEach(r => {
       const red = !!r[3]
       pair(norm(r[0]), norm(r[2]), { red, bold: true })
@@ -88,7 +95,7 @@
     let y = 9
     rows.forEach(r => {
       r.y = y
-      y += r.t === 'gap' ? r.n : r.t === 'logo' ? 21 : r.t === 'bar' ? 13 : r.t === 'code' ? 20 : TEXT
+      y += r.t === 'gap' ? r.n : r.t === 'logo' ? 21 : r.t === 'bar' ? 13 : r.t === 'code' ? 20 : r.t === 'graph' ? 11 : TEXT
     })
     return { rows, h: y + 10 }
   }
@@ -218,6 +225,15 @@
       if (row.t === 'text') {
         if (row.l) line(row.l, 0, row.y, ink, k, row.bold && !row.r)
         if (row.r) line(row.r, cols - row.r.length, row.y, ink, k, row.bold)
+      } else if (row.t === 'graph') {
+        line(row.l, 0, row.y, ink, k)
+        line(row.r, cols - row.r.length, row.y, ink, k, true)
+        const w = Math.max(1, Math.round(row.wide * row.f)), at = row.m ? row.from + Math.round(row.wide * row.m) : -9
+        for (let bx = 0; bx < w; bx++) for (let by = 1; by < 6; by++) {
+          if (Math.abs(row.from + bx - at) < 2 || (!row.red && (bx + by) % 2)) continue
+          dot(row.from + bx, row.y + by, ink, k)
+        }
+        if (row.m) for (let by = -1; by < 8; by++) dot(at, row.y + by, 'k', k)
       } else if (row.t === 'mid') line(row.s, Math.max(0, Math.floor((cols - row.s.length) / 2)), row.y, ink, k)
       else if (row.t === 'rule') line(row.ch.repeat(cols), 0, row.y - (row.ch === '=' ? 0 : 1), 'k', k * 0.9)
       else if (row.t === 'bar') {

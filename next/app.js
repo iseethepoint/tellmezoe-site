@@ -7,6 +7,7 @@
   const prog = new Map()
 
   function films() {
+    if (still) return $$('video[loop]').forEach(v => v.pause())
     const io = new IntersectionObserver(es => {
       es.forEach(e => {
         if (e.isIntersecting) e.target.play().catch(() => {})
@@ -69,8 +70,8 @@
       const vh = innerHeight
       els.forEach(o => {
         const r = o.el.getBoundingClientRect()
-        const t = still ? 1 : clamp(-r.top / (r.height - vh))
-        o.v += (t - o.v) * 0.16
+        const t = still && o.el.id !== 'n-hero' ? 1 : clamp(-r.top / (r.height - vh))
+        o.v += (t - o.v) * (still ? 1 : 0.16)
         if (Math.abs(t - o.v) < 0.0008) o.v = t
         prog.set(o.el, o.v)
         o.el.style.setProperty('--p', o.v.toFixed(4))
@@ -199,7 +200,8 @@
   }
 
   function approve() {
-    const chips = $$('.n-sent span'), hint = $('#n-hint')
+    const chips = $$('.n-sent button'), hint = $('#n-hint')
+    if (matchMedia('(pointer: coarse)').matches) hint.textContent = hint.textContent.replace('press and hold', 'tap')
     const items = $$('[data-approve]').map((el, i) => ({ el, i, v: 0, down: false, ok: false, touch: false }))
     if (!items.length) return () => {}
     let done = 0, last = performance.now()
@@ -218,8 +220,11 @@
       s.el.dataset.cur = 'Approved'
       s.el.setAttribute('aria-pressed', 'true')
       done++
-      if (chips[s.i]) chips[s.i].classList.add('is-on')
-      hint.textContent = `${done} of ${items.length} approved · ` + (done === items.length ? 'the files are on their way' : `${items.length - done} to go`)
+      if (chips[s.i]) {
+        chips[s.i].classList.add('is-on')
+        chips[s.i].disabled = false
+      }
+      hint.textContent = `${done} of ${items.length} approved · ` + (done === items.length ? 'the files are ready, take one' : `${items.length - done} to go`)
     }
     items.forEach(s => {
       s.el.addEventListener('pointerdown', e => {
@@ -590,6 +595,10 @@
     const box = $('#n-load'), m = $('#n-load-m')
     if (!box) return
     if (still) return box.remove()
+    if (document.referrer.startsWith(location.origin + '/')) {
+      document.documentElement.style.setProperty('--wait', '0.15s')
+      return box.remove()
+    }
     let v = 55
     const id = setInterval(() => {
       m.textContent = ++v
@@ -600,11 +609,18 @@
     }, 330)
   }
 
+  function ahead() {
+    const el = $('#n-next'), d = new Date(), six = new Date(d)
+    six.setHours(6, 0, 0, 0)
+    if (six <= d) six.setDate(six.getDate() + 1)
+    const m = Math.ceil((six - d) / 60000), h = Math.floor(m / 60)
+    el.textContent = `06:00 is ${h ? `${h} h ` : ''}${m % 60} min away`
+  }
+
   function smooth() {
     if (!window.Lenis || still || !fine) return
     const l = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 })
     const root = document.documentElement
-    $$('.zv-book__box').forEach(e => e.setAttribute('data-lenis-prevent', ''))
     new MutationObserver(() => {
       if (root.classList.contains('zv-lock')) l.stop()
       else l.start()
@@ -624,6 +640,7 @@
     desks()
     const slide = rod()
     drawer()
+    ahead()
     menu()
     faq()
     words()

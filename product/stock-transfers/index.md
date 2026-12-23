@@ -25,9 +25,7 @@ Zoe prepares the plan. People check it and send it to the stores. Nothing moves 
 
 The weekly transfer plan used to take two full days of work in spreadsheets. With Zoe it takes under two hours: the file arrives ready, and the team checks and sends it.
 
-## Right stock, right store.
-
-Stock moves to the store that will sell it. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Only moves that pay
 

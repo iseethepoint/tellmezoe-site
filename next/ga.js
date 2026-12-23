@@ -36,10 +36,10 @@
     if (loaded) gtag('event', name, params || {})
   }
   document.addEventListener('submit', e => {
-    if (e.target.closest('#zv-book')) track('generate_lead', { form: 'demo' })
+    if (e.target.closest('#book')) track('generate_lead', { form: 'demo' })
   }, true)
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href$="#contact"], [data-zv-book]')
+    const a = e.target.closest('a[href$="#contact"]')
     if (a) track('demo_open', { place: (a.closest('section, header, footer, aside') || {}).id || 'page' })
     const m = e.target.closest('[data-m], [data-zv-m]')
     if (m) track('job_open', { job: m.dataset.m || m.dataset.zvM })
@@ -49,6 +49,8 @@
       location.reload()
     }
   }, true)
+  document.addEventListener('zoe:ask', e => track('sample_question', { kind: e.detail }))
+  document.addEventListener('zoe:file', e => track('sample_file', { file: e.detail }))
   const ask = () => {
     const t = ['May we switch on analytics?', 'Allow', 'Decline', 'Details', '/privacy-policy/']
     const css = document.createElement('style')

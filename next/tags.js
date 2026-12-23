@@ -10,6 +10,7 @@ const ramp = (t, a, b) => {
 const W = 1024, H = 1536, CUT = 0.15, HOLE_Y = 0.1, HOLE_R = 0.05, KNOT = 0.2
 const INK = '#15130f', RED = '#e0391f'
 const MONO = 'ui-monospace, "SF Mono", Menlo, monospace'
+const coarse = matchMedia('(pointer: coarse)').matches
 const SANS = 'Suisse, "Helvetica Neue", Arial, sans-serif'
 const mono = (px, w = 500) => `${w} ${px}px ${MONO}`
 const sans = px => `500 ${px}px ${SANS}`
@@ -197,7 +198,7 @@ function wrap(x, text, left, top, width, lh) {
   x.fillText(line, left, y)
 }
 
-function head(x, a, b, px = 30) {
+function head(x, a, b, px) {
   x.fillStyle = INK
   x.font = mono(px)
   x.textAlign = 'left'
@@ -211,15 +212,15 @@ function head(x, a, b, px = 30) {
 const ART = {
   blank: () => sheet(x => {
     x.globalAlpha = 0.34
-    head(x, 'TODAY', '05:58')
+    head(x, 'TODAY', '05:58', 44)
     x.globalAlpha = 0.2
-    ;[900, 978, 1056, 1134].forEach(y => rule(x, y - 50, false, 1))
+    ;[832, 924, 1016, 1108].forEach(y => rule(x, y, false, 1))
     x.globalAlpha = 0.5
     perf(x, 1176)
   }),
   decision: (d, r) => sheet(x => {
-    const fs = d.size || 190, rp = d.rp || 32, step = Math.round(rp * 2.45)
-    head(x, d.a, d.b, d.hp)
+    const fs = d.size || 190, step = 92
+    head(x, d.a, d.b, 44)
     x.font = sans(fs)
     x.fillStyle = INK
     x.fillText(d.l1, 92, 580)
@@ -227,9 +228,9 @@ const ART = {
     x.fillText(d.l2, 92, 580 + fs * 0.93)
     x.fillStyle = INK
     d.rows.forEach((r, i) => {
-      const y = 900 + i * step
-      rule(x, y - step * 0.64, false)
-      x.font = mono(rp, i === d.rows.length - 1 ? 700 : 500)
+      const y = 896 + i * step
+      rule(x, y - 64, false)
+      x.font = `${i === d.rows.length - 1 ? 500 : 300} 52px ${SANS}`
       x.textAlign = 'left'
       x.fillText(r[0], 104, y)
       if (r[1]) {
@@ -241,9 +242,9 @@ const ART = {
     perf(x, 1176)
     if (d.hold) return
     bars(x, 104, 1226, W - 208, 130, 9)
-    x.font = mono(d.cp || 26)
+    x.font = mono(38)
     x.textAlign = 'center'
-    x.fillText(d.code, W / 2, 1406)
+    x.fillText(d.code, W / 2, 1412)
   }, r, true),
   module: (d, r) => sheet(x => {
     const fs = d.size || 160
@@ -328,7 +329,7 @@ function holdBox(x, k) {
   x.fillStyle = INK
   x.textAlign = 'center'
   x.font = mono(46, 700)
-  x.fillText('HOLD TO APPROVE', W / 2, 1324)
+  x.fillText(coarse ? 'TAP TO APPROVE' : 'HOLD TO APPROVE', W / 2, 1324)
   x.restore()
 }
 
@@ -802,19 +803,18 @@ async function start() {
   let vw = 1, vh = 1, halfH = 1, halfW = 1
   const topEl = document.getElementById('n-top'), heroEl = document.getElementById('n-hero'), readEl = document.getElementById('n-read'), openEl = document.getElementById('n-open'), soldEl = document.querySelector('[data-sold]')
   const wall = readEl && !still ? new Wall(scene, plain) : null
-  const touch = matchMedia('(pointer: coarse)').matches
   const probe = document.createElement('div')
   probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none'
   document.body.appendChild(probe)
   let pad = 0, shift = 0, doc = null
   const narrowOf = () => clamp(vw / vh / 1.5, 0.42, 1)
   const size = () => {
-    if (touch && vw === innerWidth && vh > 1) return
+    if (coarse && vw === innerWidth && vh > 1) return
     vw = innerWidth
-    vh = touch ? Math.max(innerHeight, probe.offsetHeight) : innerHeight
-    pad = touch ? Math.round(vh * 0.14) : 0
+    vh = coarse ? Math.max(innerHeight, probe.offsetHeight) : innerHeight
+    pad = coarse ? Math.round(vh * 0.14) : 0
     const ch = vh + pad * 2
-    if (touch) {
+    if (coarse) {
       host.style.inset = 'auto'
       host.style.left = '0'
       host.style.top = '0'
@@ -832,7 +832,7 @@ async function start() {
   size()
   addEventListener('resize', size)
   const place = pinned => {
-    if (!touch) return
+    if (!coarse) return
     const to = !pinned
     if (to !== doc) {
       doc = to
@@ -848,8 +848,18 @@ async function start() {
 
   const art = (id, c) => ({ id, c })
   const blank = art('blank', blankSheet)
-  const move = art('move', ART.decision({ a: 'TODAY', b: '06:00', l1: 'Move 14', l2: '→ Store 4', rows: [['Linen shirt · size M'], ['Sell-through, forecast', '31% → 68%'], ['Margin, forecast', '+€420']], code: 'ZOE 0600 0412' }))
+  const move = art('move', ART.decision({ a: 'TODAY', b: '06:00', l1: 'Move 14', l2: '→ Store 4', rows: [['Linen shirt · size M'], ['Sell-through', '31% → 68%'], ['Margin, forecast', '+€420']], code: 'ZOE 0600 0412' }))
   const sold = art('sold', ART.decision({ a: 'TODAY', b: '18:30', l1: '9 of 14', l2: 'sold.', rows: [['Linen shirt · size M'], ['Store 4 · day one'], ['At full price', '9 / 9']], code: 'ZOE 1830 0412' }))
+
+  const morning = [
+    { a: 'TRANSFER', b: '06:00', l1: 'Move 14', l2: '→ Store 4', rows: [['Linen shirt · size M'], ['Sell-through', '31% → 68%'], ['Margin, forecast', '+€420']], code: 'ZOE 0600 0412' },
+    { a: 'TRANSFER', b: '06:03', l1: 'Move 12', l2: '→ Store 11', rows: [['Leather sneaker · 41–42'], ['Store 11', 'sold out'], ['Store 5', '6 weeks of stock']], code: 'ZOE 0603 0412' },
+    { a: 'TRANSFER', b: '06:05', l1: 'Move 46', l2: '→ Store 7', rows: [['Straight jeans · 28–30'], ['Store 7', 'sold out'], ['Margin, forecast', '+€1,932']], code: 'ZOE 0605 0412' },
+    { a: 'PROMO', b: '06:09', l1: 'Discount', l2: '30% → 20%', size: 150, rows: [['Eau de parfum · 50 ml'], ['Extra sales at −30%', '+2%'], ['Verdict', '20% sells the same']], code: 'ZOE 0609 0412' },
+    { a: 'TRANSFER', b: '06:14', l1: 'Move 1', l2: '→ Store 6', rows: [['Cream sofa · three-seat'], ['Here', '11 weeks, no sale'], ['Store 6', 'sold its last one']], code: 'ZOE 0614 0412' }
+  ].map((d, i) => art('morning' + i, ART.decision(d)))
+  const film = document.querySelector('.n-hero__film video'), SHOT = 3.5, SPIN = 1150
+  let shot = 0, front = 0, spin = 0
 
   const tags = []
   const add = t => {
@@ -893,7 +903,7 @@ async function start() {
     const dy = scrollY - ly
     ly = scrollY
     env.wind = wind
-    env.scroll = clamp(dy * (touch ? 0.0003 : 0.0009), -0.06, 0.06)
+    env.scroll = clamp(dy * (coarse ? 0.0003 : 0.0009), -0.06, 0.06)
     env.halfH = halfH
     wind *= 0.82
     const narrow = narrowOf(), tall = vw < vh, S = 1.78 * narrow
@@ -938,12 +948,21 @@ async function start() {
       const s = lerp(tall ? 1.5 : 1.22, 1.78, ramp(t, 0, 0.3)) * narrow
       hero.pose.s = s
       hero.pose.x = lerp(tall ? 0 : 0.2, 0, ramp(t, 0, 0.28)) * halfW
-      hero.pose.yaw = lerp(-0.62, 0, ramp(t, 0.02, 0.3))
+      const now3 = film && !film.paused ? Math.floor((film.currentTime + 0.35) / SHOT) % morning.length : shot
+      if (now3 !== shot && t < 0.02 && !still) {
+        shot = now3
+        spin = now
+      }
+      const k = spin ? clamp((now - spin) / SPIN) : 1
+      if (k === 1) spin = 0
+      hero.pose.yaw = lerp(-0.42, Math.PI * 2, ramp(t, 0.02, 0.3)) + (k < 1 ? smooth(k) * Math.PI * 2 : 0)
+      const want = t < 0.16 ? shot : -1
+      if (want !== front && (hero.snap || still || t > 0.24 || Math.cos(hero.st.yaw) < 0.04)) front = want
       hero.pose.y = lerp(tall ? 0.34 : 0.3, 0, ramp(t, 0, 0.3)) * halfH + 0.6 * s + (wall ? 0 : ramp(t, 0.9, 1) * 6 * halfH)
       hero.pose.cord = Math.max(0.05, rail - hero.pose.y - KNOT * s)
       const p = ramp(t, 0.3, 0.62)
-      if (p <= 0) hero.print(blank, 1)
-      else hero.print(move, p)
+      if (p > 0) hero.print(move, p)
+      else hero.print(front < 0 ? blank : morning[front], 1)
       hero.root.visible = true
       pinned = true
     } else if (!walled && openEl && soldEl) {
@@ -963,6 +982,8 @@ async function start() {
       }
     }
     if (!hero.root.visible) hero.snap = true
+    while (hero.st.yaw - hero.pose.yaw > Math.PI) hero.st.yaw -= Math.PI * 2
+    while (hero.st.yaw - hero.pose.yaw < -Math.PI) hero.st.yaw += Math.PI * 2
     place(pinned)
 
     slots.forEach((o, n) => {

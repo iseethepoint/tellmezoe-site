@@ -19,9 +19,7 @@ A short finding in the chat, with the figures behind it and a suggested step: ke
 
 The same check covers slow stock: what sits without sales and what is worth marking down.
 
-## Know what a discount really earns.
-
-Which discounts pay, and which only give margin away. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Promotions that pay
 

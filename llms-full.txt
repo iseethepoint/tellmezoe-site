@@ -102,9 +102,7 @@ Zoe prepares the plan. People check it and send it to the stores. Nothing moves 
 
 The weekly transfer plan used to take two full days of work in spreadsheets. With Zoe it takes under two hours: the file arrives ready, and the team checks and sends it.
 
-## Right stock, right store.
-
-Stock moves to the store that will sell it. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Only moves that pay
 
@@ -180,9 +178,7 @@ Every finding ends with a suggested action. Zoe suggests. People decide.
 
 Zoe stays silent when there is nothing to say, and repeats a finding only if something has changed. If money is leaking or the data has broken, it writes at once instead of waiting for the schedule.
 
-## What is off, before you ask.
-
-What is off this morning, and what to do about it. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Suspicious transactions
 
@@ -253,9 +249,7 @@ A short finding in the chat, with the figures behind it and a suggested step: ke
 
 The same check covers slow stock: what sits without sales and what is worth marking down.
 
-## Know what a discount really earns.
-
-Which discounts pay, and which only give margin away. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Promotions that pay
 
@@ -326,9 +320,7 @@ Zoe works in the chats your team already uses, so there is no new program to lea
 
 Access follows your structure: each group sees money only for its own stores and brands.
 
-## Ask anything. Get the number.
-
-Any question about the business, answered with the numbers. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Plain words
 
@@ -397,9 +389,7 @@ Weekly and monthly reports take hours of skilled people’s time, and they descr
 
 “Send sales by brand every Monday.” That is the whole setup. Zoe remembers the schedule for your team and sends the report on its own.
 
-## Ask once. Get it every week.
-
-Any spreadsheet or report, on request or on schedule. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Spreadsheets and PDFs
 
@@ -468,9 +458,7 @@ Tell Zoe what matters to you this season: sell-through on a new line, margin in 
 
 There is no daily digest to skim. A message arrives when the condition is met, and it says what changed and where.
 
-## Name it. Zoe keeps watch.
-
-Name a number. Zoe writes when it moves. Zoe prepares the work; your team makes the call.
+## What to expect
 
 ### Your thresholds
 
@@ -665,7 +653,7 @@ Zoe connects to the accounting, ERP or CRM system you already run and only reads
 
 Zoe reads sales, stock and prices from your ERP and tills. What is on the shelf changes. The work does not.
 
-- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check..
+- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check.
 - [Beauty & cosmetics](https://tellmezoe.com/industries/beauty-cosmetics/): Beauty chains run hundreds of shades and constant promotions.
 - [Sport & outdoor](https://tellmezoe.com/industries/sport-outdoor/): Sport and outdoor stores sell two seasons at once.
 - [Home & living](https://tellmezoe.com/industries/home-living/): Furniture and homeware stores hold a few units of each product.
@@ -735,7 +723,7 @@ Zoe connects to the accounting, ERP or CRM system you already run and only reads
 
 Zoe reads sales, stock and prices from your ERP and tills. What is on the shelf changes. The work does not.
 
-- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check..
+- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check.
 - [Footwear & accessories](https://tellmezoe.com/industries/footwear-accessories/): In footwear the missing size loses the sale.
 - [Sport & outdoor](https://tellmezoe.com/industries/sport-outdoor/): Sport and outdoor stores sell two seasons at once.
 - [Home & living](https://tellmezoe.com/industries/home-living/): Furniture and homeware stores hold a few units of each product.
@@ -805,7 +793,7 @@ About a month from connection to the first morning list. Your team gives read ac
 
 Zoe reads sales, stock and prices from your ERP and tills. What is on the shelf changes. The work does not.
 
-- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check..
+- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check.
 - [Footwear & accessories](https://tellmezoe.com/industries/footwear-accessories/): In footwear the missing size loses the sale.
 - [Beauty & cosmetics](https://tellmezoe.com/industries/beauty-cosmetics/): Beauty chains run hundreds of shades and constant promotions.
 - [Home & living](https://tellmezoe.com/industries/home-living/): Furniture and homeware stores hold a few units of each product.
@@ -875,7 +863,7 @@ Zoe connects to the accounting, ERP or CRM system you already run and only reads
 
 Zoe reads sales, stock and prices from your ERP and tills. What is on the shelf changes. The work does not.
 
-- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check..
+- [Fashion & apparel](https://tellmezoe.com/industries/fashion-apparel/): Zoe reads sales, stock and prices in every fashion store each night and prepares the day’s decisions: which sizes to move, which discounts to change, what to check.
 - [Footwear & accessories](https://tellmezoe.com/industries/footwear-accessories/): In footwear the missing size loses the sale.
 - [Beauty & cosmetics](https://tellmezoe.com/industries/beauty-cosmetics/): Beauty chains run hundreds of shades and constant promotions.
 - [Sport & outdoor](https://tellmezoe.com/industries/sport-outdoor/): Sport and outdoor stores sell two seasons at once.
@@ -930,17 +918,6 @@ The team tells Zoe the rules of the chain in plain words, in the chat: which bra
 
 About a month from connection, the first transfer files, findings and answers arrive in your team chats.
 
-## One colleague. Six jobs.
-
-What arrives on each desk in the morning.
-
-- [Transfers](https://tellmezoe.com/product/stock-transfers/): Stock moves to the store that will sell it.
-- [Daily findings](https://tellmezoe.com/product/retail-analytics/): What is off this morning, and what to do about it.
-- [Price and promo](https://tellmezoe.com/product/promotion-analysis/): Which discounts pay, and which only give margin away.
-- [Ask Zoe](https://tellmezoe.com/product/ask-zoe/): Any question about the business, answered with the numbers.
-- [Files and reports](https://tellmezoe.com/product/retail-reports/): Any spreadsheet or report, on request or on schedule.
-- [Watch a metric](https://tellmezoe.com/product/metric-alerts/): Name a number. Zoe writes when it moves.
-
 ## Fair questions, straight answers.
 
 What teams ask before they start.
@@ -960,6 +937,17 @@ No. Zoe only reads from them. Nothing is replaced and nothing is written back.
 ### Who approves what Zoe prepares?
 
 Your team. Zoe prepares the decision and the file. Nothing goes to a store or a warehouse until a person approves it.
+
+## One colleague. Six jobs.
+
+What arrives on each desk in the morning.
+
+- [Transfers](https://tellmezoe.com/product/stock-transfers/): Stock moves to the store that will sell it.
+- [Daily findings](https://tellmezoe.com/product/retail-analytics/): What is off this morning, and what to do about it.
+- [Price and promo](https://tellmezoe.com/product/promotion-analysis/): Which discounts pay, and which only give margin away.
+- [Ask Zoe](https://tellmezoe.com/product/ask-zoe/): Any question about the business, answered with the numbers.
+- [Files and reports](https://tellmezoe.com/product/retail-reports/): Any spreadsheet or report, on request or on schedule.
+- [Watch a metric](https://tellmezoe.com/product/metric-alerts/): Name a number. Zoe writes when it moves.
 
 ## See Zoe at work.
 

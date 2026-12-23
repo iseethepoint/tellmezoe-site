@@ -38,17 +38,6 @@ The team tells Zoe the rules of the chain in plain words, in the chat: which bra
 
 About a month from connection, the first transfer files, findings and answers arrive in your team chats.
 
-## One colleague. Six jobs.
-
-What arrives on each desk in the morning.
-
-- [Transfers](https://tellmezoe.com/product/stock-transfers/): Stock moves to the store that will sell it.
-- [Daily findings](https://tellmezoe.com/product/retail-analytics/): What is off this morning, and what to do about it.
-- [Price and promo](https://tellmezoe.com/product/promotion-analysis/): Which discounts pay, and which only give margin away.
-- [Ask Zoe](https://tellmezoe.com/product/ask-zoe/): Any question about the business, answered with the numbers.
-- [Files and reports](https://tellmezoe.com/product/retail-reports/): Any spreadsheet or report, on request or on schedule.
-- [Watch a metric](https://tellmezoe.com/product/metric-alerts/): Name a number. Zoe writes when it moves.
-
 ## Fair questions, straight answers.
 
 What teams ask before they start.
@@ -68,6 +57,17 @@ No. Zoe only reads from them. Nothing is replaced and nothing is written back.
 ### Who approves what Zoe prepares?
 
 Your team. Zoe prepares the decision and the file. Nothing goes to a store or a warehouse until a person approves it.
+
+## One colleague. Six jobs.
+
+What arrives on each desk in the morning.
+
+- [Transfers](https://tellmezoe.com/product/stock-transfers/): Stock moves to the store that will sell it.
+- [Daily findings](https://tellmezoe.com/product/retail-analytics/): What is off this morning, and what to do about it.
+- [Price and promo](https://tellmezoe.com/product/promotion-analysis/): Which discounts pay, and which only give margin away.
+- [Ask Zoe](https://tellmezoe.com/product/ask-zoe/): Any question about the business, answered with the numbers.
+- [Files and reports](https://tellmezoe.com/product/retail-reports/): Any spreadsheet or report, on request or on schedule.
+- [Watch a metric](https://tellmezoe.com/product/metric-alerts/): Name a number. Zoe writes when it moves.
 
 ## See Zoe at work.
 
